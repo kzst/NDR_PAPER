@@ -1,0 +1,2247 @@
+\documentclass[preprint, 3p,
+authoryear]{elsarticle} %review=doublespace preprint=single 5p=2 column
+%%% Begin My package additions %%%%%%%%%%%%%%%%%%%
+
+\usepackage[hyphens]{url}
+
+  \journal{Expert Systems with Applications} % Sets Journal name
+
+\usepackage{graphicx}
+%%%%%%%%%%%%%%%% end my additions to header
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath}
+% TODO: Currently lineno needs to be loaded after amsmath because of conflict
+% https://github.com/latex-lineno/lineno/issues/5
+\usepackage{lineno} % add
+\usepackage{ifxetex,ifluatex}
+\usepackage{fixltx2e} % provides \textsubscript
+% use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[utf8]{inputenc}
+\else % if luatex or xelatex
+  \usepackage{fontspec}
+  \ifxetex
+    \usepackage{xltxtra,xunicode}
+  \fi
+  \defaultfontfeatures{Mapping=tex-text,Scale=MatchLowercase}
+  \newcommand{\euro}{€}
+\fi
+% use microtype if available
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage[]{natbib}
+\bibliographystyle{plainnat}
+
+\ifxetex
+  \usepackage[setpagesize=false, % page size defined by xetex
+              unicode=false, % unicode breaks when used with xetex
+              xetex]{hyperref}
+\else
+  \usepackage[unicode=true]{hyperref}
+\fi
+\hypersetup{breaklinks=true,
+            bookmarks=true,
+            pdfauthor={},
+            pdftitle={Network-Based Structural Equation Models for Supervised Machine Learning Problems},
+            colorlinks=false,
+            urlcolor=blue,
+            linkcolor=magenta,
+            pdfborder={0 0 0}}
+
+\setcounter{secnumdepth}{5}
+% Pandoc toggle for numbering sections (defaults to be off)
+
+
+% tightlist command for lists without linebreak
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+
+\usepackage{float}
+\usepackage{subfig}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{appendix}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,filecolor=magenta,urlcolor=cyan,citecolor=blue}
+\let\<\textless
+\let\>\textgreater
+\usepackage[para,online,flushleft]{threeparttable}
+\usepackage{glossaries}
+\newacronym{ai}{AI}{Artifical Inteligence}
+\newacronym{automl}{AutoML}{Automated Machine Learning}
+\newacronym{bts}{BTS}{Binary Tournament Selection}
+\newacronym{cbsem}{CB-SEM}{Covariance-Based Structural Equation Model}
+\newacronym{cnn}{CNN}{Convolutional Neural Network}
+\newacronym{doe}{DoE}{Design of Experiments}
+\newacronym{ec}{EC}{Eigenvector Centrality}
+\newacronym{fa}{FA}{Factor Analysis}
+\newacronym{gbm}{GBM}{Gradient Boosting Machine}
+\newacronym{gnda}{GNDA}{Generlaized Network-Based Dimensionality Analysis}
+\newacronym{gp}{GP}{Gaussian Process}
+\newacronym{hdlss}{HDLSS}{High Dimensionality Low Sample Size}
+\newacronym{iso}{ISO}{International Standardization Organization}
+\newacronym{kpca}{KPCA}{Kernel PCA}
+\newacronym{ldhss}{LDHSS}{Low Dimensional High Sample Size}
+\newacronym{lime}{LIME}{Local Interpretable Model-agnostic Explanations}
+\newacronym{logr}{LogR}{Logistic Regression}
+\newacronym{lr}{LR}{Linear Regression}
+\newacronym{lv}{LV}{Latent Variable}
+\newacronym{mae}{MAE}{Mean Absolute Error}
+\newacronym{mape}{MAPE}{Mean Absolute Percentage Error}
+\newacronym{mbd}{MBD}{Mean Bias Deviation}
+\newacronym{mopso}{MOPSO}{Multi-Objective Particle Swarm Optimization}
+\newacronym{moo}{MOO}{Multi-Objective Optimization}
+\newacronym{mse}{MSE}{Mean Squared Error}
+\newacronym{nbsem}{NB-SEM}{Network-Based Structural Equation Model}
+\newacronym{nsga2}{NSGA-II}{Non-dominant Sorting Genetic Algorithm II}
+\newacronym{pca}{PCA}{Principal Component Analysis}
+\newacronym{pcr}{PCR}{Principal Component Rgression}
+\newacronym{plssem}{PLS-SEM}{Partial Least Squares Structural Equation Model}
+\newacronym{plsr}{PLSR}{Partial Least Squares Regression}
+\newacronym{rf}{RF}{Random Forest}
+\newacronym{rmse}{RMSE}{Root Mean Squared Error}
+\newacronym{rnn}{RNN}{Recurrent Neural Network}
+\newacronym{rq}{RQ}{Research Question}
+\newacronym{sbx}{SBX}{Simulated Binary Crossover}
+\newacronym{sem}{SEM}{Structural Equation Model}
+\newacronym{shap}{SHAP}{SHapley Additive exPlanations}
+\newacronym{sml}{SML}{Supervised Machine Learning}
+\newacronym{spca}{SPCA}{Sparse PCA}
+\newacronym{svm}{SVM}{Support Vector Machine}
+\newacronym{svr}{SVR}{Support Vector Regression}
+\newacronym{uml}{UML}{Unsupervised Machine Learning}
+\newacronym{xgboost}{XGBoost}{Extreme Gradient Boosting}
+\makeglossaries
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+
+
+
+\begin{document}
+
+
+\begin{frontmatter}
+
+  \title{Network-Based Structural Equation Models for Supervised Machine
+Learning Problems}
+    \author[University of Pannonia]{Zsolt T. Kosztyán%
+  \corref{cor1}%
+  }
+   \ead{kosztyan.zsolt@gtk.uni-pannon.hu} 
+      \affiliation[Department of Quantitative Methods]{
+    organization={University of Pannonia},addressline={10 Egyetem
+street},city={Veszprém},postcode={H-8200},country={Hungary},}
+    \cortext[cor1]{Corresponding author}
+  
+  \begin{abstract}
+  In producing novel research findings from quantitative studies, one
+  can select between two contrasting methodological approaches:
+  theory-driven and data-driven techniques. In the theory-driven
+  approach, a complex research model is typically tested using from
+  classical regression models to structural equation models (SEMs),
+  whereas in a data-driven approach, supervised machine learning (SML)
+  methods to predict outputs based on input variables. The suggested
+  network-based structural equation modeling (NB-SEM) technique couples
+  the two approaches. The proposed method is applicable to
+  regression-based SML problems and yields superior results compared to
+  linear methods, while facilitating the interpretability of
+  relationships between variables. The method autonomously groups
+  variables, generates latent variables and excludes those variables
+  that do not fit the explained variable. This approach is applicable
+  even when the number of variables significantly exceeds the number of
+  observations. The outcome is a structural model that may be juxtaposed
+  with theory-driven SEMs, thus evaluating a pre-existing theoretical
+  structure. Our research was conducted in public databases. We
+  evaluated our approach against established methods utilizing machine
+  learning and structural equation models. We executed the procedure in
+  R-project, and to ensure complete reproducibility, the entire study
+  was composed in R as well.
+  \end{abstract}
+    \begin{keyword}
+    Supervised Machine Learning \sep Structure Equation
+Modelling \sep Network-based Dimensionality Reduction \sep Exploring
+latent structures \sep 
+    Combining theory-driven and data-driven approaches
+  \end{keyword}
+  
+ \end{frontmatter}
+
+\sloppy
+
+\section{Introduction}\label{sec:intro}
+
+Machine learning techniques are essential in the contemporary
+technological environment, since they allow systems to learn from data
+and make informed predictions or judgments without explicit programming
+\citep{jordan2015machine}. This versatility facilitates automation
+across multiple sectors, including finance
+\citep{dixon2020machine, gogas2021machine}, healthcare
+\citep{shailaja2018machine, rubinger2023machine}, and marketing
+\citep{ngai2022machine}, where substantial volumes of data are produced
+\citep{al2015efficient}. Machine learning may augment efficiency
+\citep{tien2022machine}, stimulate innovation
+\citep{ponta2020identifying}, and refine decision-making processes by
+recognizing patterns and deriving insights from data
+\citep{antons2018big}. Moreover, it enables firms to maintain
+competitiveness by utilizing data-driven strategies and adjusting to
+evolving market conditions
+\citep{henrique2019literature, liu2022survey}.
+
+Machine learning techniques can be broadly classified into three main
+categories \citep{zhou2021machine}: \gls{sml} \citep{ren2023weakly},
+\gls{uml} \citep{tyagi2022unsupervised}, and reinforcement learning
+\citep{shakya2023reinforcement}. \gls{sml} involves training models on
+labeled data, where the input-output relationships are known, enabling
+the model to make predictions on unseen data \citep{ren2023weakly}.
+\gls{uml}, on the other hand, deals with unlabeled data, allowing the
+model to identify hidden patterns or groupings without pre-existing
+labels \citep{tyagi2022unsupervised}. Lastly, reinforcement learning is
+a technique where an agent learns to make decisions by interacting with
+an environment, receiving feedback in the form of rewards or penalties,
+which guides its learning process \citep{shakya2023reinforcement}. Each
+of these classifications serves specific purposes and is applied to
+solve various real-world problems effectively.
+
+It is not unprecedented that an \gls{uml} method can be applied to
+\gls{sml} tasks with minor modifications. For example, \gls{pca} and
+\gls{pcr} are closely related but serve different purposes in data
+analysis \citep{massy1965principal}. \gls{pca} is a dimensionality
+reduction technique that transforms a set of correlated variables into a
+set of uncorrelated variables called principal components. These
+components capture the maximum variance in the data, allowing for a more
+compact representation. \gls{pca} is an unsupervised method, meaning it
+does not consider any response variable during the transformation. The
+fundamental objective is to streamline the data structure while
+preserving maximal information, hence enhancing its utility for
+exploratory data analysis and visualization. Conversely, \gls{pcr}
+integrates \gls{pca} with linear regression. In \gls{pcr}, \gls{pca} is
+initially utilized on the predictor variables to diminish their
+dimensionality and mitigate multicollinearity. The derived main
+components are subsequently employed as predictors in a linear
+regression model to forecast the response variable. In contrast to
+\gls{pca}, \gls{pcr} is a supervised technique as it entails modeling
+the association between the predictors and the response variable. This
+method enhances the regression model's efficacy by alleviating problems
+associated with multicollinearity and overfitting, rendering it
+especially advantageous for predictive modeling involving numerous
+correlated factors. This methodology directed us in formulating our
+recommended technique. Nonetheless, we refrained from converting the
+\gls{pca} methodology into a supervised learning approach, as this would
+also address the issues associated with \gls{pca}
+\citep{han2023process}. Our suggested method is on \gls{gnda} and is
+capable of functioning effectively within \gls{hdlss} contexts. The
+number of latent variables need not be predetermined; rather, it can be
+treated as an optimization parameter during the identification of
+variable clusters. Furthermore, the proposed \gls{nbsem} technique
+facilitates the exploration of the latent structure underlying the
+relationships among the variables, while the employed multiple
+regression method maintains the interpretability of the models.
+Ultimately, by partitioning the data into training and testing datasets,
+the proposed method can be employed as \gls{sml} technique.
+
+\gls{sml} is crucial in scientific research \citep{jiang2020supervised}
+and practical applications \citep{sarker2021machine}. In scientific
+disciplines, including biology \citep{greener2022guide}, chemistry
+\citep{dobbelaere2021machine}, and physics
+\citep{karagiorgi2022machine}, researchers frequently possess access to
+comprehensive databases with established outcomes \citep{antons2018big}.
+Utilizing \gls{sml} approaches, researchers may develop models that not
+only identify relationships between variables but also predict future
+outcomes based on historical data \citep{navarro2021risk}. This skill is
+essential for jobs like drug research \citep{obaido2024supervised},
+where anticipating compound efficacy can greatly expedite the creation
+of novel medicines \citep{garg2021role}, and in climate modeling
+\citep{berrang2021systematic}, where analyzing historical climate data
+aids in forecasting future climatic scenarios
+\citep{yeganeh2022machine}.
+
+\gls{sml} significantly improves decision-making processes in multiple
+sectors \citep{zalnieriute2019rule}. In finance, regression models
+forecast stock prices, and classification systems uncover fraudulent
+transactions \citep{hoang2023machine}. In healthcare, \gls{sml} and deep
+learning methods facilitate disease diagnosis by examining patient data
+and medical histories, ultimately enhancing patient outcomes and
+refining treatment strategies \citep{dritsas2023supervised}. The
+capacity to train algorithms on historical data enables businesses and
+organizations to make more informed decisions based on dependable
+predictions, resulting in enhanced efficiency and effectiveness in their
+operations \citep{pallathadka2023applications}.
+
+Furthermore, \gls{sml} promotes ongoing enhancement via iterative
+training and validation procedures \citep{teh2022gist}. With the
+emergence of new data, models may be revised and enhanced, enabling
+firms to adjust to evolving circumstances and sustain a competitive
+advantage \citep{verma2022analysis}. This adaptability is essential in
+dynamic contexts, where rapid reactions to new information can determine
+success or failure \citep{khan2024adversarial}. Utilizing \gls{sml}
+enables industries to innovate and enhance their processes, fostering
+breakthroughs that benefit society collectively.
+
+\gls{sml} methods can be categorized into two primary types:
+classification and regression \citep{chong2023introduction}.
+Classification algorithms are utilized when the output variable is
+categorical, indicating that the projected outcome belongs to specific
+classes or categories \citep{sen2020supervised}. Typical instances
+encompass \gls{logr} \citep{nusinovici2020logistic}, decision trees
+\citep{charbuty2021classification}, \glspl{svm}
+\citep{pisner2020support}, and neural networks
+\citep{wang2020supervised}. These methodologies are extensively employed
+in domains such as spam detection \citep{teja2023machine}, sentiment
+analysis \citep{jain2021systematic}, and image recognition
+\citep{li2024application}.
+
+Recent breakthroughs in \gls{sml} classification have offered numerous
+unique techniques designed to enhance accuracy, interpretability, and
+efficiency \citep{ren2023weakly}. Ensemble learning methods, including
+\glspl{rf} and \glspl{gbm} (e.g., \gls{xgboost} and LightGBM), integrate
+many models to improve forecast accuracy and mitigate overfitting
+\citep{mccarty2020evaluation}. Deep learning has resulted in substantial
+advancements \citep{mathew2021deep}, especially with \glspl{cnn} and
+\glspl{rnn} \citep{song2022learning}, which are proficient in processing
+unstructured input such as photos and text. Furthermore, explainable
+artificial intelligence techniques such as \gls{shap}
+\citep{antonini2024machine} and \gls{lime} \citep{visani2022statistical}
+have developed to clarify model predictions, enhancing trust and
+adherence to ethical standards. Methods for multi-label classification
+and semi-supervised learning \citep{han2023survey} tackle the
+intricacies of real-world tasks by permitting numerous labels for each
+instance and use limited labeled data in conjunction with extensive
+unlabeled datasets \citep{endut2022systematic}. The emergence of
+\gls{automl} frameworks aims to streamline the model selection and
+optimization process, hence enhancing accessibility to robust
+categorization techniques for practitioners and facilitating swift
+experimentation \citep{karmaker2021automl}.
+
+Conversely, regression techniques are employed when the output variable
+is continuous \citep{almaghrebi2020data}. Classical regression methods
+can also be capable of \gls{sml} tasks, if the regression coefficients
+are set on a training sample and then applied to a test sample for
+prediction without changes. These methodologies, encompassing linear
+regression \citep{maulud2020review}, polynomial regression
+\citep{panigrahi2023machine}, and ridge regression
+\citep{patwary2022stock}, are utilized in contexts such as forecasting
+sales figures, real estate prices, or temperature predictions
+\citep{ngai2022machine}.
+
+Similarly to the classification \gls{rf} \citep{jain2021random},
+\gls{gbm} \citep{singh2021machine} and neural networks
+\citep{panigrahi2023machine} are also applied in regression approaches.
+These methods can improve prediction \citep{mintarya2023machine}.
+\glspl{gbm} enhance performance by iteratively training models to
+rectify the flaws of their predecessors, whereas \glspl{rf} tries to
+mitigate overfitting by averaging predictions from numerous decision
+trees trained on distinct data subsets \citep{jain2021random}.
+
+Additionally, the notable advancement is the utilization of deep
+learning in regression assignments \citep{mehtab2021stock}. Neural
+networks, particularly deep neural networks, have demonstrated
+remarkable proficiency in identifying intricate patterns within data
+\citep{choudhury2021machine}. Transfer learning techniques enable the
+adaptation of pre-trained models for specific regression tasks, hence
+diminishing the requirement for extensive labeled data. Moreover,
+\gls{svr} \citep{zhang2020support} and \gls{gp} \citep{liu2020gaussian}
+provide effective solutions for addressing non-linear relationships and
+uncertainty in predictions. These methods are propelling the utilization
+of supervised regression techniques throughout diverse domains,
+including finance \citep{tiwari2021machine}, healthcare
+\citep{kaushik2022machine}, and environmental modeling
+\citep{ahmad2018supervised}.
+
+Notwithstanding the effectiveness of \gls{sml} methods, some problems
+remain that can impede their performance \citep{el2021supervised}. A
+notable challenging problem is the \emph{low sample} size
+\citep{kokol2022machine} (called as \gls{hdlss} problem); inadequate
+data can result in overfitting \citep{montesinos2022overfitting},
+causing models to become too complicated and unable to generalize
+effectively to novel data. Furthermore, overseeing several variables
+might complicate the modeling process \citep{chan2022mitigating},
+hindering result interpretation and elevating the likelihood of
+\emph{multicollinearity}, wherein two or more predictors exhibit
+significant correlation, resulting in incorrect estimates
+\citep{sundus2022solving}. The curse of dimensionality is a barrier in
+\emph{high-dimensional contexts}, since it can expand data
+representation and impair model performance
+\citep{drobnivc2020interpretability}. To tackle these problems, a
+synthesis of efficient data preprocessing, feature selection, and model
+evaluation techniques is essential for achieving robust and dependable
+results. \gls{plsr} and \gls{pcr} \citep{Wold1985PLSR} are particularly
+suited when the matrix of predictors has more variables than
+observations, and when there is multicollinearity among explanatory
+values. By contrast, standard regression will fail in these cases
+\citep{Wold1985PLSR}. However, these methods require a predetermined
+number of \glspl{lv}. In addition, they cannot detect complex latent
+structures where latent variables characterize both the explanatory and
+explained variables. Therefore, the objective of this paper is to
+address these issues in the context of regression-based \gls{sml} (see
+\nameref{a1}). This study assumes that a potential solution may be
+identified within the framework of \gls{sem} (see \nameref{a2}).
+
+\gls{sem} and \gls{sml} techniques both seek to examine correlations
+among variables, however they employ distinct tactics and theoretical
+underpinnings \citep{alshurideh2023predicting}. \gls{sem} is
+fundamentally a statistical method that evaluates the correlations
+between observable and \glspl{lv}, including both measurement and
+structural elements \citep{hair2021introduction}. In \gls{sml}
+methodologies, defining \glspl{lv} can alleviate the impact of
+multicollinearity among the variables.
+
+In addition, \gls{sem} enables academics to evaluate intricate
+theoretical models grounded in causal and non-causal links and can
+integrate several equations concurrently \citep{kline2023principles}.
+Conversely, \gls{sml} tries to predict outcomes based on input
+characteristics. This method prioritizes predictive accuracy
+\citep{alhamad2021predicting}.
+
+Although both \gls{sem} and \gls{sml} entail model fitting and the
+examination of variable interrelationships, they markedly differ in
+their aims and approaches \citep{wong2024artificial}. \gls{sem} is
+fundamentally \emph{hypothesis-driven} (or \emph{model-driven}), wherein
+researchers initiate with a theoretical model they intend to test and
+employ statistical inference to assess model fit relative to observable
+data \citep{kline2023principles}. Conversely, \gls{sml} is
+\emph{data-driven} and primarily aims to enhance predictive accuracy,
+frequently prioritizing this over comprehending the fundamental data
+structure or causal connections \citep{el2021supervised}. Additionally,
+\gls{sml} methods may utilize approaches like cross-validation and
+hyperparameter optimization \citep{navarro2021risk}, whereas \gls{sem}
+typically depends on validating or refuting theoretical models through
+goodness-of-fit indices.
+
+Nonetheless, we assert that the disparities can be reconciled. Our
+objective is to create a strategy that accommodates both methods. The
+impact of multicollinearity can be mitigated by incorporating
+\glspl{lv}, while the suggested data-driven \gls{sml} approach yields a
+\gls{sem} that assists researchers in identifying novel theoretical
+linkages (see aim \nameref{a2}).
+
+The aims of the study are as follows:
+
+\begin{description}
+\item[A$_1$\label{a1}] Alleviate the consequences of multicollinearity and the issues of overfitting resulting from insufficient sample sizes.
+\item[A$_2$\label{a2}] Identify the best fitting structural equation model and the latent variable frameworks underlying input and output variables.
+\end{description}
+
+The proposed method aims to bridge the gap between data-driven \gls{sml}
+methods and theory-driven \gls{sem} models. To the best of our
+knowledge, there is no method that can simultaneously determine the
+explanatory and explained latent variables in such a way that we get the
+best fit between the variables (see contribution \nameref{c2}). The
+proposed method determines during optimization how many latent variables
+are needed for the best estimate on both the explanatory and explained
+sides (see contribution \nameref{c1}). It tells which variables are
+worth leaving out of the model or looking for a direct relationship
+between them. Latent variables in \gls{sem} models mitigate
+multicollinearity, whereas model reduction and variable selection enable
+application of our approach to a limited number of observations
+especially in \gls{hdlss} context (see aim \nameref{a1}). Furthermore,
+the implemented network-based model reduction technique can ascertain
+the number of latent variables while achieving optimal alignment with
+the explanatory variables. The suggested network-based methodology
+uncovers the underlying structure of the explanatory and dependent
+variables (see \nameref{a2}). This enables the comparison of the latent
+structure that best aligns with a predetermined theoretical model.
+
+To increase reproducibility, the entire manuscript was written in R
+\citep{basepkg}. The manuscript template was created using the
+\texttt{rticles} package \citep{rticlespkg}. Data sources were obtained
+from the \texttt{sem} \citep{sempkg}, \texttt{datasets}
+\citep{datasetspkg}, and \texttt{analogue} \citep{analoguepkg} packages.
+The implemented functions are in \texttt{nda} \citep{ndapkg}. To compare
+the proposed \gls{nbsem} model to existing \gls{sml} techniques we used
+the following packages: \texttt{lm.beta} for calculating standardized
+values of multiple regression \citep{lmbetapkg}, \texttt{glmnet} for
+Ridge and Lasso Regression \citep{glmnetpkg}, \texttt{analogue} for
+\gls{pcr} {[}\citet{analoguepkg}, \texttt{randomForest} for Random
+Forest \citep{rfpkg}, \texttt{xboost} for \gls{xgboost}
+\citep{xgboostpkg}, and \texttt{e1071} for \gls{svr} \citep{svrpkg}. We
+also used packages for tuning \gls{sml} techniques, such as
+\texttt{LnCFinder} \citep{LnCFinderpkg} and \texttt{caret}
+\citep{caretpkg}. To parallelize some computation and tunings, we also
+used parallel computation techniques, which are implemented in
+\texttt{foreach} \citep{foreachpkg} and \texttt{doParallel} packages
+\citep{doParallelpkg}. To preprocess the data we used \texttt{dplyr}
+\citep{dplyrpkg}, \texttt{plyr} \citep{plyrpkg} and \texttt{mlr}
+\citep{mlrpkg} packages. To enhance the visuality of figures, we used
+\texttt{corrgram} \citep{corrgrampkg}, \texttt{ggplot2}
+\citep{ggplot2pkg}, and \texttt{gridExtra} \citep{gridExtrapkg}
+packages. For the frequency analysis of terms in variable descriptions,
+we used package \texttt{tm} \citep{tmpkg} and \texttt{wordcloud}
+\citep{wordcloudpkg} for the wordclouds. To calculate the accuracy
+measures of \gls{sml} techniques, we used \texttt{Metrics} package
+\citep{Metricspkg}.
+
+The remainder of this paper is organized as follows. Section
+\ref{sec:background} summarizes the recent \gls{sml} and \gls{sem}
+techniques. Section \ref{sec:methods} describes the proposed \gls{nbsem}
+models. Section \ref{sec:experiments} describes how to apply the
+proposed \gls{nbsem} method to the existing \gls{sem} and \gls{sml}
+problems. Section \ref{sec:results} presents how can we find latent
+variable for explained and explanatory variables simultaneously to
+propose complex \gls{sem} models for a \gls{hdlss} dataset. Section
+\ref{sec:discussion} presents the discussions of the results and
+experiments. Section \ref{sec:summary} summarizes the contributions and
+conclude the results. Finally, Section \ref{sec:limitation} shows the
+limitation of the proposed method and directs the future works.
+
+\section{Background of the study}\label{sec:background}
+
+Our study focuses on how to mitigate the effects of multicollinearity
+and low sample sizes (see \nameref{a1}), and how to discover the latent
+structures behind the input and output variables (see \nameref{a2}).
+
+Multicollinearity, in particular, arises when predictor variables are
+highly correlated, which can inflate variances and lead to unstable
+coefficient estimates. Low sample sizes can hinder the ability of models
+to generalize and accurately predict outcomes. Furthermore, various
+algorithms have different mechanisms to address these issues, ranging
+from traditional regression approaches to more recent advancements in
+machine learning. Understanding how these methods respond to such
+challenges is vital for selecting the most appropriate approach in
+practice.
+
+Table \ref{tab:summl} summarizes various regression-based \gls{sml}
+methods regarding their sensitivity to multicollinearity, low sample
+sizes, and other relevant challenges:
+
+\begin{table}[H]
+\centering
+\caption{Brief review of \gls{sml} methods and their challenges}
+\label{tab:summl}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{p{1.9cm}|p{5cm}cccp{5cm}}
+\toprule
+\textbf{Classical regression and \gls{sml} methods} & \textbf{Short description} & \rotatebox{90}{\textbf{Multicollinearity}} & \rotatebox{90}{\textbf{\gls{hdlss}}} & \rotatebox{90}{\textbf{Feature selection}} & \textbf{Challenges} \\ \midrule
+Linear Regression & A standard approach for modeling the relationship between a dependent variable and one or more independent variables using a linear equation. & - & - & + & Sensitive to multicollinearity, which can lead to unreliable estimates. Low sample sizes can lead to overfitting. \\ \midrule
+Ridge Regression & An extension of linear regression that includes a regularization term to mitigate multicollinearity effects by shrinking coefficients. & + & ? & ? & While it helps with multicollinearity, and it is biased on smaller (but not in \gls{hdlss}) datasets as it can over-penalize coefficients, affecting model performance. \\ \midrule
+Lasso Regression & A regression analysis method that performs both variable selection and regularization to enhance prediction accuracy and interpretability. & - & ? & + & Lasso is also biased on smaller (but not in \gls{hdlss}) datasets as it can over-penalize coefficients, affecting model performance. \\ \midrule
+Elastic Net & Combines penalties of ridge and lasso regression, allowing for feature selection, especially useful for highly correlated predictors. & + & ? & + & While Elastic Net helps with multicollinearity and feature selection, it requires careful tuning of parameters, and it can overfit in the case of \gls{hdlss}. \\ \midrule
+Decision Trees & A non-linear regression method that models decisions based on input features, segmenting data into branches. & - & + & - & Prone to overfitting and can yield poor generalization on low sample sizes. Multicollinearity is not directly addressed. \\ \midrule
+Random Forest & An ensemble method that uses multiple decision trees to improve predictive accuracy. & - & ? & - & While it generally performs better with larger datasets, it cannot be interpreted due to the complexity of the model. \\ \midrule
+Support Vector Regression & A regression technique that works by finding a hyperplane to best separate data points, focusing on maximizing the margin. & - & ? & - & \gls{svr} can be sensitive to the choice of kernel and hyperparameters, and it may struggle with very small sample sizes. \\ \midrule
+Gradient Boosting Machines & An ensemble technique that builds models sequentially, each new model correcting errors made by the previous ones. & - & ? & - & \gls{gbm} may require a larger sample size to achieve optimal performance and can be sensitive to overfitting without proper tuning. \\ \bottomrule
+\multicolumn{6}{l}{Note: '-' it is not handled; '?' partly handled, '+' handled.}
+\end{tabular}}
+\end{table}
+
+Table \ref{tab:summl} shws that ridge regression
+\citep{enwere2023comparative} and elastic net
+\citep{yildirim2024multicollinearity} can alleviate the impact of
+multicollinearity. Ridge regression immediately alters the coefficient
+estimates by reducing their magnitude, ensuring a stable solution in the
+presence of correlated variables. Elastic net stabilizes coefficient
+estimates via Ridge and Lasso penalties and integrates their feature
+selection capabilities, rendering it a versatile option for datasets
+with correlations among input variables. Addressing multicollinearity
+with methods like ridge regression and elastic net result in information
+loss; nevertheless, this trade-off is frequently warranted by
+improvements in model stability or predictive accuracy. In Ridge
+regression, the incorporation of the regularization parameter results in
+coefficient shrinkage: the estimates of the regression coefficients are
+diminished towards zero as the regularization parameter increases.
+Although this may stabilize estimates and diminish variance, it can also
+obscure the true relationships between predictors and the result
+variable. This contraction may conceal the genuine contributions of
+individual predictors, particularly when the actual impact sizes are
+substantial but diminished due to regularization.
+
+Effectively managing low sample sizes is crucial in regression modeling
+they may result in overfitting and inaccurate predictions
+\citep{sen2020supervised}. In the context of low sample sizes, we must
+differentiate between two scenarios. In the first instance, the sample
+size is limited in absolute terms (maximum 20-30 elements)
+\citep{sen2020supervised}, whereas in the second instance, the sample
+size is much more lower to the number of variables
+\citep{tsai2020ensemble}. In the first scenario, the primary issue is
+the reliability of the significance tests \citep{sen2020supervised},
+whereas in the second scenario (\gls{hdlss}), the regression equation
+will possess an excessive number of variables than the number of
+observations, so the regression parameters cannot be determined
+unambiguously \citep{tsai2020ensemble}. Low sample size not necessary
+indicate the \gls{hdlss} context and \emph{vica versa}.
+
+If we move towards \glspl{sem}, we have the opportunity to look at more
+than one output variable at a time. In addition, it is possible to group
+output variables, thereby better understanding the relationship between
+input and output variables. Our method combines two approaches:
+\glspl{sem} and regression-based \gls{sml} methods.
+
+\gls{sem} is a model-driven approach, wherein the relationships among
+variables are posited through hypotheses; both \gls{sml} and \gls{uml}
+techniques are employed to evaluate these hypotheses. Table
+\ref{tab:sems} summarizes the two most recent \gls{sem} frameworks, such
+as \gls{plssem}, and \gls{cbsem}. Table \ref{tab:sems} specifies applied
+regression-based \gls{sml} methods and employed \gls{uml} methods, such
+as \gls{pca} and \gls{fa} for specifying \glspl{lv}.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of two most recent regression-based \glspl{sem}, employed model reduction methods, and challenges}
+\label{tab:sems}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{p{2cm}|p{4cm}p{4cm}p{6cm}}
+\toprule
+\textbf{Type of \gls{sem}} & \textbf{Employed \gls{sml}} & \textbf{Employed \gls{uml}} & It generally requires larger sample sizes and assumes multivariate normality, which is appropriate when advanced statistical inference is necessary \\ \midrule
+\gls{cbsem} & Multiple regressions, structural regressions & \gls{pca}, \gls{fa} & It requires  \\ \midrule
+\gls{plssem} & Path analysis, ordinary least squares, multivariate / multiple regression &  \gls{pca}, \gls{fa} & It can be performed with smaller sample sizes and is not as strict about distributional assumptions, however it is more suited for exploratory models that aim to predict rather than confirm relationships between latent variables \\ \bottomrule
+\end{tabular}}
+\end{table}
+
+\gls{plssem} and \gls{cbsem} share the common goal of analyzing complex
+relationships between \glspl{lv} and observed variables
+\citep{dash2021cb}. Both methods allow for the estimation of direct and
+indirect effects in path models and can handle complex models with
+multiple \glspl{lv} and indicators. They are used to understand the
+relationships between \glspl{lv} and to test theoretical models
+\citep{dash2021cb}.
+
+However, the main differences lie in their estimation methods and their
+potential applications. \gls{plssem} is primarily used in an explanatory
+research for prediction and supporting the theory development, focusing
+on maximizing the explained variance of the dependent variables. It
+employs a variance-based approach, making it more flexible with data
+requirements and suitable for smaller sample sizes and non-normal data.
+In contrast, \gls{cbsem} is used for theory testing and confirmation,
+emphasizing model fit and the relationships between constructs. It uses
+a covariance-based approach, which requires larger sample sizes and
+normally distributed data \citep{dash2021cb}. The \gls{nbsem} method we
+propose supports both approaches. The \gls{nbsem} \emph{explores} the
+latent structure underlying the input and output variables, at the same
+time, if a model exists, the \gls{sem} models can be \emph{compared}.
+
+Both approaches permit the incorporation of \glspl{lv}. These
+dimensional reduction techniques typically aggregate variables through
+\gls{pca} or \gls{fa}. The number of \glspl{lv} must be predetermined,
+typically inferred from the theoretical framework of the survey,
+although other approaches exist to evaluate the adequate number
+\citep{horn1965rationale, kaiser1981revised, bartlett1950tests, velicer2000construct, kosztyan2024generalized}.
+However, most of these under or over-estimate the number of latent
+variables \citep{kosztyan2024generalized}. In addition, these methods
+only cover the correlation as a symmetric similarity function between
+variables, and they do not performs well, in the case of \gls{hdlss}
+context.
+
+Therefore, we used a modified \gls{gnda} instead of \gls{pca}, \gls{fa}
+or other dimension reduction method. In accordance with the
+modification, we also took into account the weighting of the original
+variables when creating the latent variables. We optimized them together
+with the hyper-parameters of \gls{gnda} in the proposed \gls{nbsem}
+algorithm. The optimization of weights and hyper-parameters was
+performed using the \gls{nsga2} \citep{deb2002fast}, where the objective
+function was the adjusted R-squares calculated for the explanatory
+variables. \gls{nsga2} allowed us to find Pareto-optimal or single
+optimal solution for the weighted means for the goodnes of fit values,
+such as for adjusted R-squares.
+
+The employed \gls{nsga2} method offers several benefits when solving a
+\gls{moo} problem compared to other meta-heuristic methods. One of its
+primary advantages is its ability to efficiently handle multiple
+conflicting objectives, providing a diverse set of Pareto-optimal
+solutions. This is achieved through its non-dominated sorting and
+crowding distance mechanisms, which ensure a well-distributed Pareto
+front \citep{ma2023comprehensive}. In the \gls{nsga2}, the crowding
+distance mechanism is used to maintain diversity in the population by
+measuring the density of individuals around a given solution in the
+objective space. It assigns a crowding distance value to each individual
+based on the distances to its neighboring solutions, promoting those in
+less crowded regions to ensure a more diverse set of solutions in the
+final output \citep{ma2023comprehensive}.
+
+\gls{nsga2} is also known for its robustness and efficiency. It has a
+lower computational complexity compared to its predecessor, NSGA, due to
+its fast non-dominated sorting approach \citep{alizadeh2018meta}.
+Additionally, \gls{nsga2} incorporates an elitist strategy, which helps
+maintain the best solutions found during the optimization process,
+ensuring convergence towards the true Pareto front
+\citep{alizadeh2018meta}. This makes it particularly effective for
+complex, high-dimensional optimization problems where other methods,
+such as \gls{mopso}, might struggle to provide as comprehensive a
+coverage of the Pareto front \citep{hojjati2018application}.
+Furthermore, \gls{nsga2}'s flexibility in handling constraints and its
+applicability to a wide range of real-world problems, from engineering
+to water resource management, make it a versatile and powerful tool in
+the field of multi-objective optimization
+\citep{hojjati2018application}.
+
+To preserve interpretability, we presumed regression equations among the
+variables. Nonetheless, in lieu of regression, we may also employ
+alternative \gls{sml} approaches, such as \gls{rf} and \gls{gbm}.
+However, in this instance, while the predictive accuracy is enhanced, on
+the expenses of model's explanatory capacity. Therefore, if the
+objective of the proposed method is to establish a connection between
+data-driven and model-driven approaches, it is essential to maintain the
+interpretability of the results while simultaneously umproving the
+applicability of the regression conditions (removal of
+multicollinearity, applicability in \gls{hdlss} environments).
+
+Related to the literature, our proposed study makes the following
+contributions.
+
+\begin{description}
+\item[C$_1$\label{c1}] The novel \acrfull{nbsem} is proposed to mitigate the effects of the multicollinearity and the low sample sizes in regression-based \acrfull{sml} tasks.
+\item[C$_2$\label{c2}] The proposed \gls{nbsem} finds latent structures underlying the input and output variables.
+\end{description}
+
+\section{Methods}\label{sec:methods}
+
+To ensure maximal reproducibility, the complete code has been provided,
+the entire manuscript was written in R-studio, and the chosen data
+tables are well-established datasets for which numerous methodologies
+have been developed. In the Section \ref{sec:experiments}, we utilize
+data tables that may be contrasted with conventional \gls{sml}
+techniques. Likewise, the Section \ref{sec:experiments} has several
+recognized \glspl{sem}. Conversely, in the Section \ref{sec:results}, we
+address data tables that are unsolvable by conventional \gls{sml} or
+have yet to be analyzed using the \gls{sem} approach.
+
+\subsection{Data employed}\label{data-employed}
+
+The advantages of the proposed \gls{nbsem} method are demonstrated on
+existing datasets that are freely available and have been the subject of
+numerous studies and comparative analyses. In each case, the data
+sources are freely available and are included in the official \texttt{R}
+programming language packages.
+
+\subsubsection{\texorpdfstring{The employed dataset to compare
+regression-based \gls{sml}
+models}{The employed dataset to compare regression-based  models}}\label{the-employed-dataset-to-compare-regression-based-models}
+
+The first dataset is the \texttt{mtcars} dataset \citep{datasetspkg} in
+R (from package \texttt{datasets}), often used for regression analysis
+and machine learning. It contains data from the 1974 Motor Trend US
+magazine \citep{henderson1981building}, and it includes various
+attributes of 32 different car models. The explained (output) variable
+is the: \texttt{mpg}: Miles per gallon (fuel efficiency), while
+explanatory (input variables) are the following (see Table
+\ref{tab:vars1}):
+
+\begin{table}[H]
+\scriptsize
+\centering
+\caption{List of explanatory values from the \textsf{mtcar} dataset}
+\label{tab:vars1}
+\begin{tabular}{l|ll}
+\textbf{Variable} & \textbf{Description}                     & \textbf{Scale} \\ \toprule
+cyl               & Number of cylinders                      & Ordinal        \\
+disp              & Displacement (cubic inches)              & Continous      \\
+hp                & Gross horsepower                         & Continous      \\
+drat              & Rear axle ratio                          & Continous      \\
+wt                & Weight (1000 lbs)                        & Continous      \\
+qsec              & 1/4 mile time (seconds)                  & Continous      \\
+vs                & Engine (0 = V-shaped, 1 = straight)      & Nominal        \\
+am                & Transmission (0 = automatic, 1 = manual) & Nominal        \\
+gear              & Number of forward gears                  & Ordinal        \\
+carb              & Number of carburetors                    & Ordinal       
+\end{tabular}
+\end{table}
+
+\subsubsection{\texorpdfstring{Datasets for \gls{sem}
+models}{Datasets for  models}}\label{datasets-for-models}
+
+The second dataset is the Political Democracy dataset
+\citep{bollen1979political} in R (from package \texttt{lavaan}). The
+dataset contains 11 variables and 75 observations. The \texttt{x} and
+\texttt{y} variables represent different observed indicators used to
+measure the latent variables of industrialization and democracy (see
+Table \ref{tab:semvars}):
+
+\begin{table}[H]
+\scriptsize 
+\centering
+\caption{Variable structure of the Political Democracy dataset}
+\label{tab:semvars}
+\begin{tabular}{lll}
+\textbf{LV}            & \textbf{Indicator} & \textbf{Description}                              \\ \toprule
+\multirow{3}{*}{ind60} & x1                 & GNP per capita in 1960                            \\
+                       & x2                 & Percentage of the labor force in industry in 1960 \\
+                       & x3                 & Percentage of the labor force in services in 1960 \\ \midrule \midrule
+\multirow{4}{*}{dem60} & y1                 & Freedom of the press in 1960                      \\
+                       & y2                 & Freedom of political opposition in 1960           \\
+                       & y3                 & Fairness of elections in 1960                     \\
+                       & y4                 & Effectiveness of the elected legislature in 1960  \\ \midrule
+\multirow{4}{*}{dem65} & y5                 & Freedom of the press in 1965                      \\
+                       & y6                 & Freedom of political opposition in 1965           \\
+                       & y7                 & Fairness of elections in 1965                     \\
+                       & y8                 & Effectiveness of the elected legislature in 1965 
+\end{tabular}
+\end{table}
+
+\texttt{x} Variables (Indicators of Industrialization in 1960). These
+variables are used to measure the latent variable \texttt{ind60}, which
+represents the level of industrialization in 1960. \texttt{y} Variables
+(Indicators of Democracy): These variables are used to measure the
+latent variables \texttt{dem60} and \texttt{dem65}, which represent the
+level of democracy in 1960 and 1965, respectively. Each variable scale
+is continuous.
+
+The third database comprises two datasets \citep{ndapkg} in R (from the
+\texttt{nda} package). The dataset for explained variables described
+(\texttt{COVID19\_2020}) has 138 observations and 18 variables. The
+initial variable is \texttt{iso3}, which comprises the \gls{iso} code
+for the 138 nations examined \citep{kurbucz2020joint}. Table
+\ref{tab:dataset3out} summarizes the employed explanatory variables.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{cll}
+\textbf{To be groupped} & \textbf{Variable} & \textbf{Description}                                                                                        \\ \toprule
++                       & dyssincefstcase   & Number of days elapsed since the initial case                                                               \\
++                       & cases15daysaftfst & \multirow{3}{*}{Cumulative total of cases recorded 15, 30, 45, and 60 days subsequent to the first case}    \\
++                       & ...               &                                                                                                             \\
++                       & cases60daysaftfst &                                                                                                             \\
++                       & dyssincefstdeath  & Number of days elapsed since the initial death                                                              \\
++                       & deaths15dysaftfst & \multirow{3}{*}{Cumulative amount of deaths recorded 15, 30, 54, and 60 days subsequent to the first death} \\
++                       & ...               &                                                                                                             \\
++                       & deaths60dysaftfst &                                                                                                             \\
++                       & dyssincefsttest   & Number of days elapsed since the initial test                                                               \\
++                       & tests15dysaftfst  & \multirow{3}{*}{cumulative number of tests conducted 15, 30, 45, and 60 days subsequent to the first test}  \\
++                       & ...               &                                                                                                             \\
++                       & tests60dysaftfst  &                                                                                                             \\ \midrule
+-                       & totcase           & Total number of cases per capita                                                                            \\
+-                       & totdeath          & Total number of deaths per capita                                                                           \\
+-                       & tottest           & Total number of tests per capita                                                                           
+\end{tabular}}
+\caption{The list of explanatory variables (Note: to be groupped to latent variables denoted as "+")}
+\label{tab:dataset3out}
+\end{table}
+
+The dataset of explained variables (\texttt{GOVDB2020}) \citep{ndapkg}
+in R (from the \texttt{nda} package) contains 138 observations
+(i.e.~countries) and 2160 variables of governance, trade, and
+competitiveness indicators from the World Bank Group's
+GovData360\footnote{World Bank Group, The official site of GovData360. \url{https://govdata360.worldbank.org/} 2020, (accessed 25 May 2020)}
+(variables starting with letter ``g'' 2,\ldots,1100) and
+TCdata360\footnote{World Bank Group, The official site of TCdata360. \url{https://tcdata360.worldbank.org/} 2020, (accessed 25 May 2020).}
+\citep{kurbucz2020joint} (variables starting with letter ``t''
+1101,\ldots,2160). The brief summary of indicators can be found in
+Appendix 5 at \citet{kosztyan2022network}'s publication.
+
+\subsubsection{Splitting ratios}\label{splitting-ratios}
+
+The data was split into a training and test sample in a ratio of 75-25\%
+in the case of dataset \texttt{mtcars}. In this case we get 24 samples
+for the train dataset and 8 samples for the test dataset.
+
+\subsection{Employed methods}\label{employed-methods}
+
+The proposed \gls{nbsem} method employs the modification of \gls{gnda}.
+Since the \gls{gnda} is already published in
+\citep{kosztyan2024generalized}, after a brief summary, we concentrate
+on the modification. The process begins with the specification of a
+similarity graph, where a directed or unidirectional weighted graph is
+constructed based on the similarities (e.g.~bivariate, partial
+correlations in the case of considering undirected
+\citep{kosztyan2024generalized}, or causalities in the case of directed
+graphs \citep{kosztyan2024trade}) among the indicators (either variables
+\citep{kosztyan2024generalized} or observations
+\citep{kosztyan2024trade}). This graph serves as the foundation for
+further analysis, allowing the method to capture both direct and
+indirect relationships between variables.
+
+Following the graph construction, \gls{gnda} employs community detection
+techniques to group indicators into modules based on the chosen
+similarity measure. Each module is then analyzed to specify \glspl{lv}
+using \gls{ec}, which helps in identifying the most influential
+variables within each group. The method also incorporates a prefiltering
+step, allowing researchers to set parameters that can adjust the minimum
+number of variables required in a module, thereby enabling a
+hierarchical organization of the \glspl{lv}. This hierarchical structure
+not only aids in understanding the robustness of the identified
+variables but also facilitates the exploration of variable migration
+between different modules, enhancing the interpretability of the
+results. Figure \ref{fig:nda_steps} shows the steps of original
+\gls{gnda}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.95\textwidth]{STEPS.pdf}
+\caption{Steps of the \gls{gnda} algorithm (Source: \citet{kosztyan2024generalized})}
+    \label{fig:nda_steps}
+\end{figure}
+
+In the case of community detection the following formula have to be
+minimized.
+
+\begin{equation} \label{eq:modularity}
+M = \frac{1}{2L} \displaystyle\sum_{i,j} \left(r_{i,j}- \gamma\hat{r}_{i,j}\right) \delta(C_i,C_j),
+\end{equation}
+
+\noindent where \(M\) is the modularity value; \(r_{i,j}\) is the edge
+weight between node \(i\) and node \(j\); \(\hat{r}_{i,j}\) is the
+expected weight between node \(i\) and node \(j\) (the so-called null
+model); \(L\) is the total number of weights in the network; \(\gamma\)
+is constant (default value is 1); and Kronecker \(\delta\) is 1 if the
+community of variable \(i\) and the community of variable \(j\). For the
+community detection \gls{gnda} can employ several existing method, such
+as fast greedy \citep{clauset2004fastgreedy}, leading eigenvector
+\citep{clauset2004fastgreedy}, infomap \citep{rosvall2009infomap},
+random walk-based modularity \citep{pons2005computing}, Louvain's
+\citep{Louvain2008} and Leiden's \citep{Leiden2019} community detection
+method. In this paper, we used Louvain's method. This method serves
+specifies the number of communities (i.e.~modules) and assigns each
+variable to a corresponding module. The latent variable can be
+calculated within a module.
+
+\begin{equation}
+    LV_I=\frac{\sum_{i\in C_{I}}c_iz_i}{\sum_{i\in C_{I}}c_i},\label{eq:latent}
+\end{equation}
+
+\noindent where \(LV_I\) is the \gls{lv} for module \(C_I\); \(c_i\) is
+the \gls{ec} value of variable \(v_i\) and
+\(z_i=(v_i-\mu_{v_{i}})/\sigma_{v_{i}}\) is the standardized variable of
+\(v_i\).
+
+In the modified \gls{gnda}, we use the weighted linear combination of
+\gls{ec} values to handle the different importance of the input
+parameters in the case of regression. The modified formula is:
+
+\begin{equation}
+    LV_I=\frac{\sum_{i\in C_{I}}w_ic_iz_i}{\sum_{i\in C_{I}}c_i}, \label{eq:wlvi}
+\end{equation}
+
+\noindent where \(w_i\) is the weight of variable \(v_i\).
+\(\sum_i w_i=N_{C_{I}}\), where \(N_{C_{I}}\) is the number of variable
+in the community \(C_I\). These weights play a role in the design of the
+latent variable. Thus, there is an opportunity to achieve a better fit
+by optimizing them.
+
+\gls{gnda} is applicable in both \gls{hdlss} and \gls{ldhss} contexts;
+hence, it serves purposes of dimensionality reduction and clustering
+\citep{kosztyan2024generalized}. However, the proposed \gls{nbsem}
+method solely employs dimensionality reduction. Moreover, although
+\gls{gnda} can characterize variables even with non-symmetric
+relationships \citep{kosztyan2024generalized}, this method presupposes
+that similarity is defined by certain correlations (e.g., bivariate,
+partial).
+
+Four hyperparameters can also affect the latent structure. One of them
+controls the number of \glspl{lv} and three of them controls the feature
+selection. The first hyper-parameter is \(r_{\min}\) (see step 0 in
+Figure \ref{fig:nda_steps}). This parameter represents the minimum
+similarity (i.e., correlation) value among variables. The default value
+is 0; however, it can be modified to attain the optimal goodness of fit.
+The augmentation of \(0\leq r_{\min}\leq 1\) renders the correlation
+graph sparser, resulting in a greater number of communities and
+consequently, a rise in latent variables. The further to be optimized
+hyper-parameter is the minimal value of \gls{ec}
+(\(0\leq c_{\min} \leq 1\)). If the \(c_{\min}\) value is increased, the
+variables with lower centrality value are dropped from the community
+(see step 4 in Figure \ref{fig:nda_steps}). In this way, this parameter
+controls the feature selection. In the case of calculating correlations
+between variables, the third hyper-parameter is the minimal communality
+value (\(h_{\min}\)). The communality value for a variable shows the
+maximal square correlation between the given variable and the
+\glspl{lv}. The increase of \(h_{\min}\) can drop variables which are
+not squarely correlated more than \(h_{\min}\) at least one \gls{lv}.
+While increasing \(c_{\min}\) will drop variables that are less
+correlated with the other variables and thus have low \gls{ec} value in
+the correlation graph, increasing \(h_{\min}\) will drop variables that
+are not correlated with the latent variable. The last hyper-parameter
+(\(0\leq c_{\min} \leq 1\)) controls the common variables which are
+correlated more than one latent variable. By increasing \(C_{\min}\), we
+will drop variables that correlate with multiple latent variables and
+the difference in correlation does not reach the \(C_{\min}\) value or
+there is less than a twofold difference between the correlations. The
+latter two variable selection methods are often used in \gls{pca} and
+\gls{fa}, and there is also an automatic feature selection procedure for
+them \citep{abonyi2022factor}, which is included in \gls{gnda} (see step
+5 in Figure \ref{fig:nda_steps}) \citep{kosztyan2024generalized}.
+
+If the weights and \gls{ec} values are preserved and recorded for each
+variable in a train data set, then these weights can also be used on a
+test data set.
+
+Latent variables can be defined for both input and output variables, and
+based on these, three \glspl{sem} can be defined. Denote
+\(X=\{x_1,x_2,\ldots,x_n\}\) as the input (or independent),
+\(Y=\{y_1,y_2,\ldots,y_m\}\) as the output (or dependent) variables.
+Denote \(X_1,X_2,\ldots,X_N\) as the latent-independent, and
+\(Y_1,Y_2,\ldots,Y_M\) as the latent-dependent variables. Denote
+\(\mathcal{X}_I\) (\(\mathcal{Y}_J\)) as the set of input (output)
+variables which are members of community \(I\) (community \(J\)). Denote
+\(\mathcal{X}:=\cup_{I:=1}^N\mathcal{X}_I\)
+(\(\mathcal{Y}:=\cup_{J:=1}^M\mathcal{Y}_J\)) as the set of grouped
+input (output) variables. Denote \(\hat{y}\) as the predicted value of
+variable \(y\). We assume that \(y=\hat{y}+u\), where in the case of
+employing regression, \(\epsilon \sim N(0,1)\) must follow the
+standardized normal distribution \(N(0,1)\).
+
+\subsection{The input model}\label{the-input-model}
+
+We identify latent variables solely for the input variables. If only
+latent variables are allowed in the \gls{sem} model, in the case of
+\emph{input model}, the following linear equation system can be
+specified.
+
+\begin{equation}
+\begin{array}{c}
+\hat{y}_1=\beta_{10}+\beta_{11}X_1+\ldots + \beta_{1N}X_N\\
+\vdots\\
+\hat{y}_m=\beta_{m0}+\beta_{m1}X_1+\ldots + \beta_{mN}X_N
+\end{array}
+\end{equation}
+
+In matrix form:
+
+\begin{equation}
+\mathbf{\hat{y}}=\mathbf{AX}+\mathbf{b} \label{eq:inp_orig}
+\end{equation}
+
+\noindent  where \(\mathbf{\hat{y}}:=[\hat{y}_1,..,\hat{y}_m]^T\),
+\(\mathbf{X}:=[X_1,..,X_N]^T\),
+\(\mathbf{b}=[\beta_{10},\ldots, \beta_{m0}]^T\), and
+\(\mathbf{A}=\left(\begin{array}{c}\beta_{11},\ldots,\beta_{1N}\\ \vdots \\ \beta_{m1},\ldots,\beta_{mN}\end{array}\right)\)
+is an \(m\) by \(N\) matrix of regression coefficients.
+
+Variables excluded from the model may still hold importance, although
+they do not conform to any \glspl{lv}. In the case of \emph{input model
+with excluded variables}, consequently, to retain them, the structural
+equation can be expressed in matrix form as follows:
+
+\begin{equation}
+\mathbf{\hat{y}}=\mathbf{AX}+\mathbf{Cx}+\mathbf{b} \label{eq:inp_full}
+\end{equation}
+
+\noindent where
+\(\mathbf{x}=[x_1,\ldots x_k]^T, \{x_1,\ldots x_k\} \in X / \mathcal{X}\),
+\(\mathbf{C}=\left(\begin{array}{c}\beta_{1,N+1},\ldots,\beta_{1,N+k}\\ \vdots \\ \beta_{m,N+1},\ldots,\beta_{m,N+k}\end{array}\right)\)
+is an \(m\) by \(k\) matrix of regression coefficients.
+
+It is important to observe that if we assume the linear connection for
+clarity, inserting Eq. \eqref{eq:wlvi} into Eq. \eqref{eq:inp_full}
+include all explanatory factors in the characterization of the explained
+variable.
+
+\begin{equation}
+\begin{array}{c}
+\hat{y}_j=\beta_{j,0}+\beta_{j,1}X_1+\ldots + \beta_{j,N}X_N + \beta_{j,N+1} x_1 + \ldots \beta_{j,N+k} x_k =\\
+\beta_{j,0}+\beta_{j,1}\left(\frac{\sum_{i\in C_{1}}w_ic_iz_i}{\sum_{i\in C_{1}}c_i}, \right)+\ldots +\beta_{j,N}\left(\frac{\sum_{i\in C_{N}}w_ic_iz_i}{\sum_{i\in C_{N}}c_i}, \right) + \beta_{j,N+1} x_1 + \ldots \beta_{j,N+k} x_k
+\end{array}
+\end{equation}
+
+Grouping variables as a dimensional reduction enables the application of
+the approach in \gls{hdlss} contexts. Simultaneously, it mitigates
+biases resulting from multicollinearity. Furthermore, by establishing
+the weights and coefficients, a supervised machine learning model can be
+constructed, while the linear \glspl{sem} also preserve the
+interpretability of the models. Nonetheless, the quantity of latent
+variables is not predetermined, allowing the generated structure to
+evaluate our initial hypotheses.
+
+\subsection{The output model}\label{the-output-model}
+
+We can group not only input variables, but also output variables. In
+this way we get an \emph{output model}, where the latent-dependent
+variables are to be explained. Formally:
+
+\begin{equation}
+\mathbf{\hat{Y}}=\mathbf{Ax}+\mathbf{b}
+\end{equation}
+
+\noindent where \(\mathbf{\hat{Y}}=[\hat{Y}_1,\ldots,\hat{Y}_M]^T\),
+\(\mathbf{x}=[x_1,\ldots,x_n]^T\),
+\(\mathbf{b}=[\beta_{10},\ldots,\beta_{M0}]^T\),
+\(\mathbf{A}=\left(\begin{array}{c}\beta_{11},\ldots,\beta_{1n}\\ \vdots \\ \beta_{M1},\ldots,\beta_{Mn}\end{array}\right)\)
+is an \(M\) by \(n\) matrix of regression coefficients.
+
+When we group the explained variables, the equations for the excluded
+variables can be expressed as follows (\emph{output model with excluded
+variables}):
+
+\begin{eqnarray}
+\mathbf{\hat{Y}}=\mathbf{Ax}+\mathbf{b}
+\mathbf{\hat{y}}=\mathbf{Dx}+\mathbf{e}
+\end{eqnarray}
+
+\noindent where
+\(\mathbf{\hat{y}}=[\hat{y}_1,\ldots, \hat{y}_l]^T, \{y_1,\ldots, y_l\} \in Y/\mathcal{Y}\),
+and
+\(\mathbf{D}=\left(\begin{array}{c}\beta_{M+1,1},\ldots,\beta_{M+1,n}\\ \vdots \\ \beta_{M+l,1},\ldots,\beta_{M+l,n}\end{array}\right)\),
+\(\mathbf{e}=[\beta_{M+1,0},\ldots , \beta_{M+l,0}]^T\) are regression
+coefficients.
+
+\subsection{The input-output and the full
+models}\label{the-input-output-and-the-full-models}
+
+By identifying a latent variable on both sides, we derive the
+\emph{input-output model}. In this case, the following equation can be
+defined.
+
+\begin{eqnarray}
+\mathbf{\hat{Y}}=\mathbf{AX}+\mathbf{b}\\
+\end{eqnarray}
+
+\noindent where \(\mathbf{\hat{Y}}=[\hat{Y}_1,\ldots,\hat{Y}_M]^T\),
+\(\mathbf{X}=[X_1,\ldots,X_N]^T\),
+\(\mathbf{b}=[\beta_{10},\ldots,\beta_{M0}]^T\),
+\(\mathbf{A}=\left(\begin{array}{c}\beta_{11},\ldots,\beta_{1N}\\ \vdots \\ \beta_{M1},\ldots,\beta_{MN}\end{array}\right)\)
+is an \(M\) by \(N\) matrix of regression coefficients.
+
+Permitting the inclusion of factors that were omitted in the search for
+latent variables yields the subsequent \emph{full model}:
+
+\begin{eqnarray}
+\mathbf{\hat{Y}}=\mathbf{AX}+\mathbf{Cx}+\mathbf{b}
+\mathbf{\hat{y}}=\mathbf{DX}+\mathbf{Fx}+\mathbf{e} \label{eq:fullmodel}
+\end{eqnarray}
+
+\noindent where \(\mathbf{\hat{Y}}=[\hat{Y}_1,\ldots,\hat{Y}_M]^T\),
+\(\mathbf{\hat{y}}=[\hat{y}_1,\ldots, \hat{y}_l]^T, \{y_1,\ldots, y_l\} \in Y\mathcal{Y}\),
+\(\mathbf{X}=[X_1,\ldots,X_N]^T\),
+\(\mathbf{x}=[x_1,\ldots x_k]^T, \{x_1,\ldots x_k\} \in X / \mathcal{X}\),
+\(\mathbf{b}=[\beta_{10},\ldots,\beta_{M0}]^T\),
+\(\mathbf{A}=\left(\begin{array}{c}\beta_{11},\ldots,\beta_{1N}\\ \vdots \\ \beta_{M1},\ldots,\beta_{MN}\end{array}\right)\)
+is an \(M\) by \(N\) matrix of regression coefficients;
+\(\mathbf{C}=\left(\begin{array}{c}\beta_{1,N+1},\ldots,\beta_{1,N+k}\\ \vdots \\ \beta_{M,N+1},\ldots,\beta_{M,N+k}\end{array}\right)\)
+is an \(M\) by \(k\) matrix of regression coefficients;
+\(\mathbf{D}=\left(\begin{array}{c}\beta_{M+1,1},\ldots,\beta_{M+1,N}\\ \vdots \\ \beta_{M+l,1},\ldots,\beta_{M+l,N}\end{array}\right)\),
+is an \(l\) by \(N\) matrix of regression coefficients;
+\(\mathbf{e}=[\beta_{M+1,0},\ldots , \beta_{M+l,0}]^T\), and
+\(\mathbf{F}=\left(\begin{array}{c}\beta_{M+1,N+1},\ldots,\beta_{M+1,N+k}\\ \vdots \\ \beta_{M+l,N+1},\ldots,\beta_{M+l,N+k}\end{array}\right)\),
+is an \(l\) by \(k\) matrix of regression coefficients.
+
+\subsection{Objective functions}\label{objective-functions}
+
+Given the presence of numerous explanatory factors, our objective is to
+maximize the adjusted R-squared (\(\widetilde{R}^2\)) in the model
+fitting.
+
+\begin{equation}
+\widetilde{R}_i^2 = 1 - \left( \frac{(1 - R_i^2) \cdot (w - 1)}{w - v - 1} \right)
+\end{equation}
+
+\noindent where
+\(R_i^2=1 - \frac{\sum^{w}_{j=1} (y_{i,j} - \hat{y}_{i,j})^2}{\sum_{j=1}^{w} (y_{i,j} - \bar{y}_i)^2}\)
+is the R-squared value of the model for the variable \(i\); \(w\) is the
+number of observations, \(v\) is the number of predictor variables;
+\(\bar{y}_i\) is the means of predicted variable \(i\); \(y_{i,j}\) is
+the observed value \(j\) of the output variable \(j\), while
+\(\hat{y}_{i,j}\) is the predicted value for observation \(j\) of the
+variable \(i\). Calculating \(R^2\) is advisable when there is one
+explanatory variable; in all other instances, due to the comparability
+of the models the calculation of the adjusted \(R^2\) value is
+suggested.
+
+Based on the adjusted R-squared values, either the subsequent multi
+objective function:
+
+\begin{eqnarray}
+\text{Maximize: } \widetilde{R}_1^2,\ldots, \widetilde{R}_{M+l}^2 \label{eq:pareto} \\
+\text{Subject to:} \binom{\mathbf{Y}}{\mathbf{y}} = \binom{\mathbf{\hat{Y}}}{\mathbf{\hat{y}}}+\mathbf{u}
+\end{eqnarray}
+
+or the weighted single objective function can be specified:
+
+\begin{eqnarray}
+\text{Maximize: } W_1\widetilde{R}_1^2+\ldots+ W_{M+l}\widetilde{R}_{M+l}^2 \label{eq:wsum} \\
+\text{Subject to:} \binom{\mathbf{Y}}{\mathbf{y}} = \binom{\mathbf{\hat{Y}}}{\mathbf{\hat{y}}}+\mathbf{u}
+\end{eqnarray}
+
+\noindent where \(W_1,\ldots,W_{M+l}\) are the weights of goodness of
+fit values.
+\(\binom{\mathbf{Y}}{\mathbf{y}} = O(\mathbf{y},\mathbf{H}_y)\),
+\(\binom{\mathbf{\hat{Y}}}{\mathbf{\hat{y}}} = I(\mathbf{x},\mathbf{H}_x)\),
+\(\mathbf{u}=[u_1,\ldots,u_{M+l}]^T, u_1,\ldots,u_{M+l} \sim N(0,1)\);
+\(\mathbf{H}_x\) and \(\mathbf{H}_y\) are the hyper-parameters of input
+(\(\mathbf{H}_x\)) and output (\(\mathbf{H}_y\)) variables.
+
+In the case of input models, we do not use \glspl{lv} for output
+variables, therefore, in this case \(M:=0, l:=m\). If do not use
+excluded variables in the output model or in input-output model, the
+\(l:=0\), otherwise \(M,l>0\). In the case of using input models
+\(\mathbf{H}_y, \mathcal{Y}=\emptyset, \mathbf{H}_x=[w^{(x)}_1,\ldots,w^{(x)}_n,r^{(x)}_{\min},c^{(x)}_{\min},h^{(x)}_{\min},C^{(x)}_{\min}]^T,O(\mathbf{y}, \mathbf{H}_y)=\mathbf{y}\),
+while in the case of output models
+\(\mathbf{H}_x, \mathcal{X}=\emptyset, \mathbf{H}_y=[w^{(y)}_1,\ldots,w^{(y)}_m,r^{(y)}_{\min},c^{(y)}_{\min},h^{(y)}_{\min},C^{(y)}_{\min}]^T,I(\mathbf{x}, \mathbf{H}_x)=\mathbf{x}\).
+Otherwise, in the case of input-output and the full model,
+\(\mathbf{H}_x=[w^{(x)}_1,\ldots,w^{(x)}_n,r^{(x)}_{\min},c^{(x)}_{\min},h^{(x)}_{\min},C^{(x)}_{\min}]^T\),
+\(\mathbf{H}_y=[w^{(y)}_1,\ldots,w^{(y)}_m,r^{(y)}_{\min},c^{(y)}_{\min},h^{(y)}_{\min},C^{(y)}_{\min}]^T\).
+
+Note that linear regression optimizes the regression coefficients to
+maximize the goodness of fit, represented by the \(R^2\) values for Eqs.
+\eqref{eq:inp_orig}-\eqref{eq:fullmodel}. Consequently, the latent
+variables must be constructed to enhance both the optimal fit and the
+applicability of the regression conditions. To do this, the weights of
+the variables comprising the latent variables, together with the four
+parameters (\(r_{\min},c_{\min},h_{\min},C_{\min} \in [0,1]\)), must be
+tuned to attain the optimal fit.
+
+Given that the hyper-parameters for dimensionality reduction must reside
+within the {[}0,1{]} interval, it is imperative to employ constrained
+optimization techniques. While the weights may assume any real value, it
+is prudent to impose constraints on their values to prevent them from
+dominating the other input variables.
+
+When optimizing Eq. \eqref{eq:pareto}, we will find a Pareto-optimal
+solution, while optimizing \eqref{eq:wsum}, we will find the solution
+for a weighted sum of adjusted R squares. The first problem is \gls{moo}
+problem, while the second one is a single optimization problem. Both of
+them can be calculated with NSGA-II algorithm.
+
+As we prioritize the optimization of adjusted R-squared values,
+fluctuations in the quantity and composition of latent and excluded
+variables during the search for the optimum are inconsequent. This
+characteristic renders the problem nonlinear. Consequently, local
+searching approaches are inapplicable.
+
+\subsection{\texorpdfstring{Operators of
+\gls{nsga2}}{Operators of }}\label{operators-of}
+
+In the optimization, an indivudal (or a chromosome) is coded by
+\(\mathbf{H}_y\) and / or \(\mathbf{H}_x\) vectors. A gene is an element
+of the hyper-parameter (individual). All variables are continuous real
+value within a specified constraint. The dimension of input dimension of
+the employed \gls{nsga2} are related on the number of hyper-parameters,
+while the number output dimensions in the case of finding Pareto-optimal
+solution related to the number output and the number of latent output
+variables, while in the case of maximizing the weighted sum of adjusted
+R square, the output dimension is always 1. When employing \gls{nsga2},
+we used the following operators:
+
+\begin{itemize}
+\tightlist
+\item
+  \gls{bts}: This method selects individuals based on their rank and
+  crowding distance. Two individuals are chosen randomly, and the one
+  with the better rank (or lower crowding distance if ranks are equal)
+  is selected for the next generation.
+\item
+  \gls{sbx}: This operator simulates the binary crossover used in
+  genetic algorithms. It creates offspring by combining the genes of two
+  parent solutions.
+\item
+  Polynomial Mutation: This operator introduces small changes to the
+  genes of an individual to maintain diversity in the population.
+\end{itemize}
+
+The following parameters of the \gls{nsga2} are tuned by \gls{doe}. We
+used the \gls{doe} method to adjust the hyperparameters of \gls{nsga2}
+following \citet{Reeves1999}'s theoretical background, and the
+optimization results were analyzed by a highly robust method, the
+so-called regression tree ensemble model. During the calculation,
+tenfold cross-validation was used, and the hyperparameters were tuned
+via Bayesian optimization. The target function was the convergence
+speed.
+
+The following parameters are found best convergence:
+
+\begin{itemize}
+\tightlist
+\item
+  Population Size (\(S\)): The number of individuals in the population.
+  The best value was 100.
+\item
+  Crossover Probability \(p_c\): The probability of applying the
+  crossover operator. We can tune the crossover probability, however,
+  the default 0.9 value usually performed best solution.
+\item
+  Mutation Probability \(p_m\): The probability of applying the mutation
+  operator. For polynomial mutation, a typical value is
+  \(\frac{1}{\nu}\), where \(\nu\) is the number of decision variables
+  (i.e.~elements of hyper-parameters (four hyperparameter of \gls{gnda}
+  and the weights of variables)). However, usually we get better
+  performance if we decrease this value to \(\frac{1}{2\nu}\).
+\item
+  Number of Generations \(G\): The number of iterations the algorithm
+  will run. This depends on the problem and computational resources, but
+  a typical range is 100-500 generations. In the considered problems 100
+  generations was always enough to achieve the convergence.
+\end{itemize}
+
+\subsection{Measuring the performance of
+predictions}\label{measuring-the-performance-of-predictions}
+
+In regression-based machine learning tasks, accuracy is typically
+measured using error metrics that quantify the difference between
+predicted and actual values. We optimized our algorithm to the adjusted
+R square; however, our method can be optimized to the following accuracy
+measures:
+
+\begin{itemize}
+\item
+  \textbf{\gls{mae}:} This measure calculates the average absolute
+  difference between predicted and actual values. It is given by:
+  \begin{equation}
+  \text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|
+  \end{equation} \noindent where \(y_i\) is the actual value,
+  \(\hat{y}_i\) is the predicted value, and \(n\) is the number of
+  observations.
+\item
+  \textbf{\gls{mbd}:} This measure calculates the average bias in the
+  predictions. It is given by: \begin{equation} 
+  \text{MBD} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)
+  \end{equation}
+\item
+  \textbf{\gls{mape}:} This measure expresses the prediction accuracy as
+  a percentage. It is given by: \begin{equation}
+  \text{MAPE} = \frac{1}{n} \sum_{i=1}^{n} \left| \frac{y_i - \hat{y}_i}{y_i} \right| \times 100
+  \end{equation} \gls{mape} is useful for understanding the error in
+  relative terms.
+\item
+  \textbf{\gls{mse}:} This measure calculates the average of the squared
+  differences between predicted and actual values. It is given by:
+  \begin{equation}
+  \text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2
+  \end{equation} \gls{mse} penalizes larger errors more than \gls{mae}.
+\item
+  \textbf{\gls{rmse}:} This is the square root of the \gls{mse} and
+  provides an error measure in the same units as the target variable:
+  \begin{equation} 
+  \text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2}
+  \end{equation}
+\end{itemize}
+
+\subsection{The comparison of the approaches of variable
+groupings}\label{the-comparison-of-the-approaches-of-variable-groupings}
+
+Most model reduction approaches, including \gls{pca}, \gls{fa}, and
+\gls{pcr}, do not explicitly identify the latent variables associated
+with certain variables; thus, the association must be established
+manually. Moreover, all variables, depending on the correlation, always
+participate in the formation of the latent variable. Unlike the proposed
+\gls{nbsem} method, community membership precisely delineates the
+association of each variable with its corresponding latent variable.
+Furthermore, in the computation of latent variables, the \gls{nbsem}
+technique exclusively considers the linear combination of variables that
+belong to the specified module.
+
+\section{Experiments}\label{sec:experiments}
+
+\subsection{\texorpdfstring{Comparing \gls{sml} methods in the case of
+low sample
+sizes}{Comparing  methods in the case of low sample sizes}}\label{comparing-methods-in-the-case-of-low-sample-sizes}
+
+Figure \ref{fig:corrgrams} shows the correlogram of the explanatory
+variables. Figure \ref{fig:corrgrams}(a) presents a correlogram
+illustrating correlations among ordered variables, with the order
+determined by correlation-based hierarchical clustering. Figure
+\ref{fig:corrgrams}(b) illustrates the correlation graphs among the
+variables. The weights of the edges represent the squared correlation
+between variables. While \gls{pcr} and \gls{plsr} suggests various 1-4
+components based on the different heuristics, the \gls{gnda} recognizes
+the existence of two communities, thereby proposing two latent
+variables.
+
+\textbackslash begin\{figure\}{[}H{]}
+
+\{\centering \subfloat[Correlogran (Notes: correlation values and interval of correlation values within 95% confidence interval are in the lower triangular of the correlation matrix, diagonal represents distribution of the values in the given variable.)\label{fig:corrgrams-1}]{\includegraphics[width=0.48\linewidth]{corrgrams-1} }\subfloat[Clustered correlation graph (Notes: nodes represent variables and edges represents the square corralation between variables, the size of the size of the nodes is proportional to their eigenvector centrality, the width of edges are proprtional to the squaure correlation value.)\label{fig:corrgrams-2}]{\includegraphics[width=0.48\linewidth]{corrgrams-2} }
+
+}
+
+\caption{Correlogram (a) and clustered correlation graph (b) (by GNDA) of the explanatory (input) variables}\label{fig:corrgrams}
+\end{figure}
+
+Figure \ref{fig:mtcarsmodels} compares the multiple regression model (a), with the \gls{pcr} (b) and the proposed \gls{nbsem} model with (c). Solid black lines indicate the regression between the explanatory (input) and explained (output) variables when significant at the $p=0.05$ level, whereas the dashed gray lines represent the factor loadings of input variables for the specified latent variable. We represent directly observable variables with rectangles, whereas circles signify latent variables. The values in the dashed lines denote the factor loadings, whereas the values in solid arcs indicate the standardized betas.
+
+
+
+
+\begin{figure}[H]
+
+\{\centering \subfloat[Multiple regression model\label{fig:mtcarsmodels-1}]{\includegraphics[width=0.33\linewidth]{mtcarsmodels-1} }\subfloat[\gls{pcr}\label{fig:mtcarsmodels-2}]{\includegraphics[width=0.33\linewidth]{mtcarsmodels-2} }\subfloat[\gls{nbsem}\label{fig:mtcarsmodels-3}]{\includegraphics[width=0.33\linewidth]{mtcarsmodels-3} }
+
+\}
+
+\caption{Regression models with and without \glspl{lv} (Note: only significant variables are represented, rectangles are variables, circles are \glspl{lv}.)}\label{fig:mtcarsmodels}
+
+\textbackslash end\{figure\}
+
+Table \ref{tab:coeffsmtcar} shows the coefficients of regression (a),
+\gls{plsr} (b), \gls{pcr} (c), and \gls{nbsem} (d) models.
+Pr(\textgreater\textbar t\textbar) indicates the probability associated
+with t statistics. A parameter is deemed significant at the 0.05 level
+if Pr(\textgreater\textbar t\textbar) \textgreater{} 0.05. In addition,
+Pr(\textgreater\textbar F\textbar) indicates the probability associated
+with F statistics. The model is deemed significant at the 0.05 level if
+Pr(\textgreater\textbar F\textbar) \textgreater{} 0.05.
+
+\begin{table}[H]
+\scriptsize
+\centering
+\caption{\label{tab:coeffsmtcar}Coefficients of multiple regression (a), \gls{plsr} (b), \gls{pcr} (c), \gls{nbsem} (d)}
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrrr}
+\toprule
+\textbf{ } & \textbf{Estimate} & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t value} & \textbf{Pr(>|t|)}\\
+\midrule
+\cellcolor{gray!6}{\textbf{(Intercept)}} & \cellcolor{gray!6}{12.3000} & \cellcolor{gray!6}{} & \cellcolor{gray!6}{18.7000} & \cellcolor{gray!6}{0.657} & \cellcolor{gray!6}{0.5180}\\
+\textbf{cyl} & -0.1110 & -0.0330 & 1.0500 & -0.107 & 0.9160\\
+\cellcolor{gray!6}{\textbf{disp}} & \cellcolor{gray!6}{0.0133} & \cellcolor{gray!6}{0.2740} & \cellcolor{gray!6}{0.0179} & \cellcolor{gray!6}{0.747} & \cellcolor{gray!6}{0.4630}\\
+\textbf{hp} & -0.0215 & -0.2440 & 0.0218 & -0.987 & 0.3350\\
+\cellcolor{gray!6}{\textbf{drat}} & \cellcolor{gray!6}{0.7870} & \cellcolor{gray!6}{0.0698} & \cellcolor{gray!6}{1.6400} & \cellcolor{gray!6}{0.481} & \cellcolor{gray!6}{0.6350}\\
+\textbf{wt} & -3.7200 & -0.6030 & 1.8900 & -1.960 & 0.0633\\
+\cellcolor{gray!6}{\textbf{qsec}} & \cellcolor{gray!6}{0.8210} & \cellcolor{gray!6}{0.2430} & \cellcolor{gray!6}{0.7310} & \cellcolor{gray!6}{1.120} & \cellcolor{gray!6}{0.2740}\\
+\textbf{vs} & 0.3180 & 0.0266 & 2.1000 & 0.151 & 0.8810\\
+\cellcolor{gray!6}{\textbf{am}} & \cellcolor{gray!6}{2.5200} & \cellcolor{gray!6}{0.2090} & \cellcolor{gray!6}{2.0600} & \cellcolor{gray!6}{1.230} & \cellcolor{gray!6}{0.2340}\\
+\textbf{gear} & 0.6550 & 0.0802 & 1.4900 & 0.439 & 0.6650\\
+\cellcolor{gray!6}{\textbf{carb}} & \cellcolor{gray!6}{-0.1990} & \cellcolor{gray!6}{-0.0534} & \cellcolor{gray!6}{0.8290} & \cellcolor{gray!6}{-0.241} & \cellcolor{gray!6}{0.8120}\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (a) Multiple regression $\widetilde{R}^2$=0.807, Pr(>|F|)=3.79e-07\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrrr}
+\toprule
+\textbf{ } & \textbf{Estimate} & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t value} & \textbf{Pr(>|t|)}\\
+\midrule
+\cellcolor{gray!6}{\textbf{(Intercept)}} & \cellcolor{gray!6}{20.10000} & \cellcolor{gray!6}{} & \cellcolor{gray!6}{0.55300} & \cellcolor{gray!6}{36.400} & \cellcolor{gray!6}{9.59e-26}\\
+\textbf{PLS1} & 0.03810 & 0.8630 & 0.00412 & 9.270 & 3.59e-10\\
+\cellcolor{gray!6}{\textbf{PLS2}} & \cellcolor{gray!6}{0.00864} & \cellcolor{gray!6}{0.0543} & \cellcolor{gray!6}{0.01480} & \cellcolor{gray!6}{0.582} & \cellcolor{gray!6}{5.65e-01}\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (b) \gls{plsr} $\widetilde{R}^2$=0.731, Pr(>|F|)=2.05e-09\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrrr}
+\toprule
+\textbf{ } & \textbf{Estimate} & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t value} & \textbf{Pr(>|t|)}\\
+\midrule
+\cellcolor{gray!6}{\textbf{(Intercept)}} & \cellcolor{gray!6}{20.1} & \cellcolor{gray!6}{} & \cellcolor{gray!6}{0.438} & \cellcolor{gray!6}{45.80} & \cellcolor{gray!6}{1.31e-28}\\
+\textbf{PC1} & -54.7 & -0.869 & 4.660 & -11.80 & 1.50e-12\\
+\cellcolor{gray!6}{\textbf{PC2}} & \cellcolor{gray!6}{30.0} & \cellcolor{gray!6}{0.295} & \cellcolor{gray!6}{7.530} & \cellcolor{gray!6}{3.99} & \cellcolor{gray!6}{4.12e-04}\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (c) \gls{pcr} $\widetilde{R}^2$=0.831, Pr(>|F|)=2.5e-12\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrrr}
+\toprule
+\textbf{ } & \textbf{Estimate} & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t value} & \textbf{Pr(>|t|)}\\
+\midrule
+\cellcolor{gray!6}{\textbf{(Intercept)}} & \cellcolor{gray!6}{20.10} & \cellcolor{gray!6}{} & \cellcolor{gray!6}{0.403} & \cellcolor{gray!6}{49.80} & \cellcolor{gray!6}{1.21e-29}\\
+\textbf{NDAin1} & -2.71 & -0.450 & 0.425 & -6.37 & 5.77e-07\\
+\cellcolor{gray!6}{\textbf{NDAin2}} & \cellcolor{gray!6}{-4.24} & \cellcolor{gray!6}{-0.703} & \cellcolor{gray!6}{0.425} & \cellcolor{gray!6}{-9.97} & \cellcolor{gray!6}{7.10e-11}\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (d) \gls{nbsem} with optimization $\widetilde{R}^2$=0.857, Pr(>|F|)=2.23e-13
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\end{table}
+
+Table \ref{tab:metrics} shows the result of prediction of
+regression-based \gls{sml} methods. Linear models are: \gls{lr}, Lasso
+regression, Ridge regression, \gls{nbsem}, \gls{plsr}, and \gls{pcr},
+while non-linear models are \glspl{svr}, \glspl{rf}, and \glspl{xgboost}
+models. Adjusted R-squares can be computed for the complete dataset;
+however, the subsequent performance measure are determined just for the
+predicted values.
+
+\begin{table}[H]
+
+\caption{\label{tab:metrics}Comparing the performance measures of applied machine learning methods}
+\centering
+\begin{tabular}[t]{>{}lrrrrr}
+\toprule
+\textbf{ } & \textbf{MAE} & \textbf{MBD} & \textbf{MAPE} & \textbf{MSE} & \textbf{RMSE}\\
+\midrule
+\cellcolor{gray!6}{\textbf{LR}} & \cellcolor{gray!6}{4.1720} & \cellcolor{gray!6}{-3.1884} & \cellcolor{gray!6}{0.2607} & \cellcolor{gray!6}{26.7764} & \cellcolor{gray!6}{5.1746}\\
+\textbf{Lasso} & 3.4839 & -0.9472 & 0.2186 & 18.3805 & 4.2872\\
+\cellcolor{gray!6}{\textbf{Ridge}} & \cellcolor{gray!6}{2.9713} & \cellcolor{gray!6}{-0.9004} & \cellcolor{gray!6}{0.1839} & \cellcolor{gray!6}{13.4390} & \cellcolor{gray!6}{3.6659}\\
+\textbf{PLSR} & 2.0268 & 5.3174 & 0.1231 & 6.4235 & 2.5345\\
+\cellcolor{gray!6}{\textbf{PCR}} & \cellcolor{gray!6}{1.6461} & \cellcolor{gray!6}{2.5058} & \cellcolor{gray!6}{0.1098} & \cellcolor{gray!6}{4.2276} & \cellcolor{gray!6}{2.0561}\\
+\textbf{NB-SEM} & 1.5671 & -1.6553 & 0.1027 & 2.8400 & 1.6852\\
+\midrule
+\cellcolor{gray!6}{\textbf{SVR}} & \cellcolor{gray!6}{2.1570} & \cellcolor{gray!6}{-2.4654} & \cellcolor{gray!6}{0.1386} & \cellcolor{gray!6}{5.3424} & \cellcolor{gray!6}{2.3114}\\
+\textbf{Tuned SVR} & 2.0558 & -0.4513 & 0.1305 & 4.3823 & 2.0934\\
+\cellcolor{gray!6}{\textbf{RF}} & \cellcolor{gray!6}{1.5991} & \cellcolor{gray!6}{-2.4520} & \cellcolor{gray!6}{0.1065} & \cellcolor{gray!6}{2.8938} & \cellcolor{gray!6}{1.7011}\\
+\textbf{Tuned RF} & 1.5061 & -1.5705 & 0.1004 & 2.6524 & 1.6286\\
+\cellcolor{gray!6}{\textbf{XGBoost}} & \cellcolor{gray!6}{1.4222} & \cellcolor{gray!6}{1.3162} & \cellcolor{gray!6}{0.0882} & \cellcolor{gray!6}{2.6980} & \cellcolor{gray!6}{1.6426}\\
+\textbf{Tuned XGBoost} & 1.9400 & -0.3014 & 0.1258 & 4.7604 & 2.1818\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texorpdfstring{Comparing theory-driven and data-driven
+\gls{sem}
+models}{Comparing theory-driven and data-driven  models}}\label{comparing-theory-driven-and-data-driven-models}
+
+Figure \ref{fig:sems} juxtaposes three \gls{cbsem} models: one utilizing
+only the democracy indicators from 1960 (refer to Figure
+\ref{fig:sems}(a)), another employing the indicators from 1965 (refer to
+Figure \ref{fig:sems}(b)), and a third incorporating all available
+democracy indicators (refer to Figure \ref{fig:sems}(c)). Circles denote
+the latent variables, whilst rectangles signify the observations. The
+values on arrows between latent and observed variables denote the factor
+loading values, whilst the values on arrows interconnecting latent
+variables signify the standardized beta coefficients of regressions.
+Directed arrows between latent variables signify regression
+relationships, whereas bidirected arrows among explanatory latent
+variables in Figure \ref{fig:sems}(c) denote the correlation between
+these latent variables.
+
+\begin{figure}[H]
+
+{\centering \subfloat[Without dem65 indicators\label{fig:sems-1}]{\includegraphics[width=0.33\linewidth]{sems-1} }\subfloat[Without dem60 indicators\label{fig:sems-2}]{\includegraphics[width=0.33\linewidth]{sems-2} }\subfloat[With all indicators\label{fig:sems-3}]{\includegraphics[width=0.33\linewidth]{sems-3} }
+
+}
+
+\caption{\gls{cbsem} models (Note: \textsf{ind60} is a \gls{lv} for the level of industrialization in 1960, \textsf{dem60}, \textsf{dem65} are \glspl{lv} of the levels of the democracy in 1960 and 1965, respectively}\label{fig:sems}
+\end{figure}
+
+To compare the therory-driven \gls{cbsem} notations in Figure
+\ref{fig:sems}, the structure of the proposed data-driven \gls{nbsem} in
+Figure \ref{fig:nbsems} follows the structure, notations and symbols of
+Figure \ref{fig:sems}. Circles represent latent variables, while
+rectangles represent observed variables. The meaning of values in arrows
+are same in both \gls{cbsem} and \gls{nbsem} models.
+
+\begin{figure}[H]
+
+{\centering \subfloat[Without dem65 indicators\label{fig:nbsems-1}]{\includegraphics[width=0.33\linewidth]{nbsems-1} }\subfloat[Without dem60 indicators\label{fig:nbsems-2}]{\includegraphics[width=0.33\linewidth]{nbsems-2} }\subfloat[With all indicators\label{fig:nbsems-3}]{\includegraphics[width=0.33\linewidth]{nbsems-3} }
+
+}
+
+\caption{\gls{nbsem} models}\label{fig:nbsems}
+\end{figure}
+
+Table \ref{tab:regs} compares the goodness of fits of \gls{cbsem} and
+\gls{nbsem} models. In the case of \gls{cbsem}, z statistics are
+calculated rather than t statistics to assess parameter significance.
+
+\begin{table}[H]
+\scriptsize
+\centering
+\caption{\label{tab:regs}Coefficients of \gls{sem} models}
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrrrr}
+\toprule
+\textbf{ } & \textbf{Estimate} & \textbf{Standardized} & \textbf{Std. Error} & \textbf{z-value} & \textbf{Pr(>|z|)} & \textbf{$R^2$}\\
+\midrule
+\cellcolor{gray!6}{\textbf{dem60}} & \cellcolor{gray!6}{1.44} & \cellcolor{gray!6}{0.46} & \cellcolor{gray!6}{0.379} & \cellcolor{gray!6}{3.8} & \cellcolor{gray!6}{0.000144} & \cellcolor{gray!6}{0.212}\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (a) \gls{cbsem} model for dem60 indicators\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrrrr}
+\toprule
+\textbf{ } & \textbf{Estimate} & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t-value} & \textbf{Pr(>|t|)} & \textbf{$R^2$}\\
+\midrule
+\cellcolor{gray!6}{\textbf{NDAin1}} & \cellcolor{gray!6}{0.507} & \cellcolor{gray!6}{0.507} & \cellcolor{gray!6}{0.101} & \cellcolor{gray!6}{5.03} & \cellcolor{gray!6}{3.42e-06} & \cellcolor{gray!6}{0.257}\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (b) \gls{nbsem} model for dem60 indicators (NDAin1=dem60)\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrrrr}
+\toprule
+\textbf{ } & \textbf{Estimate} & \textbf{Standardized} & \textbf{Std. Error} & \textbf{z-value} & \textbf{Pr(>|z|)} & \textbf{$R^2$}\\
+\midrule
+\cellcolor{gray!6}{\textbf{dem65}} & \cellcolor{gray!6}{1.59} & \cellcolor{gray!6}{0.542} & \cellcolor{gray!6}{0.359} & \cellcolor{gray!6}{4.42} & \cellcolor{gray!6}{1.01e-05} & \cellcolor{gray!6}{0.294}\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (c) \gls{cbsem} model for dem65 indicators\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrrrr}
+\toprule
+\textbf{ } & \textbf{Estimate} & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t-value} & \textbf{Pr(>|t|)} & \textbf{$R^2$}\\
+\midrule
+\cellcolor{gray!6}{\textbf{NDAin1}} & \cellcolor{gray!6}{-0.598} & \cellcolor{gray!6}{-0.598} & \cellcolor{gray!6}{0.0938} & \cellcolor{gray!6}{-6.37} & \cellcolor{gray!6}{1.49e-08} & \cellcolor{gray!6}{0.357}\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (d) \gls{nbsem} model for dem65 indicators (NDAin1=dem65)\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrrrr}
+\toprule
+\textbf{ } & \textbf{Estimate} & \textbf{Standardized} & \textbf{Std. Error} & \textbf{z-value} & \textbf{Pr(>|z|)} & \textbf{$R^2$}\\
+\midrule
+\cellcolor{gray!6}{\textbf{dem60}} & \cellcolor{gray!6}{1.47} & \cellcolor{gray!6}{0.448} & \cellcolor{gray!6}{0.392} & \cellcolor{gray!6}{3.76} & \cellcolor{gray!6}{1.68e-04} & \cellcolor{gray!6}{0.201}\\
+\textbf{dem65} & 1.73 & 0.555 & 0.369 & 4.69 & 2.79e-06 & 0.308\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (e) \gls{cbsem} model for all democracy  indicators\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrrrr}
+\toprule
+\textbf{ } & \textbf{Estimate} & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t-value} & \textbf{Pr(>|t|)} & \textbf{$R^2$}\\
+\midrule
+\cellcolor{gray!6}{\textbf{NDAin1}} & \cellcolor{gray!6}{-0.646} & \cellcolor{gray!6}{-0.646} & \cellcolor{gray!6}{0.0893} & \cellcolor{gray!6}{-7.23} & \cellcolor{gray!6}{3.91e-10} & \cellcolor{gray!6}{0.417}\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (f) \gls{nbsem} model for all democracy indicators (NDAin1=dem)
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\end{table}
+
+Although the \gls{nbsem} method does not yet map indirect relationships
+between latent variables, it can still help in developing the final
+theoretical model. Figure \ref{fig:buildsems}(a) shows how the
+\gls{nbsem} discovers the relationship between the explanatory
+variables. NDAin1 can be interpreted as \texttt{dem60}, and NDAin2 can
+be \texttt{dem65} \gls{lv}. This knowledge can then be used to develop
+the final model (see Figure \ref{fig:buildsems}(b)), where we also
+assume a relationship between the explanatory variables.
+
+\begin{figure}[H]
+
+{\centering \subfloat[Between indicators of dem60 and dem65\label{fig:buildsems-1}]{\includegraphics[width=0.48\linewidth]{buildsems-1} }\subfloat[The final model\label{fig:buildsems-2}]{\includegraphics[width=0.48\linewidth]{buildsems-2} }
+
+}
+
+\caption{\gls{nbsem} and the final \gls{cbsem} models}\label{fig:buildsems}
+\end{figure}
+
+\section{Results}\label{sec:results}
+
+While in the previous chapter we worked on databases that have been
+widely studied for testing machine learning methods, the data set
+presented here has not yet been examined from this perspective. One
+reason for this is that the data set contains more than two thousand one
+hundred variables, while the number of observations is data for 138
+countries. However, in the case where we only need to construct latent
+variables from the explanatory variables, our method can be compared
+with the PCR methodology. However, if we also need to simultaneously
+search for latent variables for the explanatory variables, then we can
+only consider the results of the NBSEM method.
+
+Based on the employed Covid'19 datasets \citep{ndapkg} two models can be
+built. The first model contains only the three composite indicators,
+namely \texttt{totcase}, \texttt{totdeath}, and \texttt{tottest}. The
+second model contains only raw indicators (see Table
+\ref{tab:dataset3out}). In both models, the explanatory variables are
+trade, government and competitiveness data published by the World Bank
+Group, containing a total of 2,160 variables. In both models, the
+question is how the explanatory variables (governmental, trade,
+competitiveness) are related to case numbers, mortality, and testing
+rates.
+
+For the composite indicators, beside the proposed \gls{nbsem} model, a
+\gls{pcr} model can also be built. \citet{kosztyan2022network} found
+that the employed governmental, trade and competitiveness indicators can
+be grouped into four latent variable. Therefore, in the case of
+\gls{pcr} we also considered four latent variables. The objectives was
+to fit the latent variables into the composite (\texttt{totcase},
+\texttt{totdeath}, and \texttt{tottest}) indicators. Table
+\ref{tab:covidregspcr} shows the results of \gls{pcr}-based linear
+regression model.
+
+Table \ref{tab:covidregspcr} shows results of linear regression model
+for the \gls{pcr}-based latent variables.
+
+\begin{table}[H] \scriptsize
+\centering
+\caption{\label{tab:covidregspcr}Coefficients of PCR-based multiple regression}
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrr}
+\toprule
+\textbf{ } & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t value} & \textbf{Pr(>|t|)}\\
+\midrule
+\cellcolor{gray!6}{\textbf{PC1}} & \cellcolor{gray!6}{-0.04270} & \cellcolor{gray!6}{1.74e-41} & \cellcolor{gray!6}{-0.4950} & \cellcolor{gray!6}{0.622}\\
+\textbf{PC2} & -0.01260 & 1.74e-25 & -0.1460 & 0.884\\
+\cellcolor{gray!6}{\textbf{PC3}} & \cellcolor{gray!6}{-0.07410} & \cellcolor{gray!6}{1.74e-25} & \cellcolor{gray!6}{-0.8570} & \cellcolor{gray!6}{0.393}\\
+\textbf{PC4} & -0.00151 & 1.74e-25 & -0.0175 & 0.986\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (a) Summary of regression table for total number of cases per capita $\widetilde{R}^2$=-0.0224, Pr(>|F|)=0.909\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrr}
+\toprule
+\textbf{ } & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t value} & \textbf{Pr(>|t|)}\\
+\midrule
+\cellcolor{gray!6}{\textbf{PC1}} & \cellcolor{gray!6}{-0.045500} & \cellcolor{gray!6}{5.59e-43} & \cellcolor{gray!6}{-0.5270} & \cellcolor{gray!6}{0.599}\\
+\textbf{PC2} & 0.024000 & 5.59e-27 & 0.2780 & 0.781\\
+\cellcolor{gray!6}{\textbf{PC3}} & \cellcolor{gray!6}{-0.080700} & \cellcolor{gray!6}{5.59e-27} & \cellcolor{gray!6}{-0.9350} & \cellcolor{gray!6}{0.352}\\
+\textbf{PC4} & 0.000997 & 5.59e-27 & 0.0115 & 0.991\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (b) Summary of regression table for total number of deaths per capita $\widetilde{R}^2$=-0.0206, Pr(>|F|)=0.873\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrr}
+\toprule
+\textbf{ } & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t value} & \textbf{Pr(>|t|)}\\
+\midrule
+\cellcolor{gray!6}{\textbf{PC1}} & \cellcolor{gray!6}{-0.04550} & \cellcolor{gray!6}{2.99e-40} & \cellcolor{gray!6}{-0.5270} & \cellcolor{gray!6}{0.599}\\
+\textbf{PC2} & -0.03910 & 2.99e-24 & -0.4520 & 0.652\\
+\cellcolor{gray!6}{\textbf{PC3}} & \cellcolor{gray!6}{-0.05990} & \cellcolor{gray!6}{2.99e-24} & \cellcolor{gray!6}{-0.6930} & \cellcolor{gray!6}{0.489}\\
+\textbf{PC4} & 0.00529 & 2.99e-24 & 0.0612 & 0.951\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (c) Summary of regression table for total number of tests per capita $\widetilde{R}^2$=-0.0226, Pr(>|F|)=0.914
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\end{table}
+
+Table \ref{tab:covidregspcr} demonstrates that every model and all
+parameters inside the models lack significance.
+
+Table \ref{tab:covidregsndr} shows results of linear regression model
+for the \gls{nbsem}-based latent variables.
+
+\begin{table}[H]
+\scriptsize
+\centering
+\caption{\label{tab:covidregsndr}Coefficients of NB-SEM-based multiple regression between latent and explained variables}
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrr}
+\toprule
+\textbf{ } & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t value} & \textbf{Pr(>|t|)}\\
+\midrule
+\cellcolor{gray!6}{\textbf{NDAin1}} & \cellcolor{gray!6}{0.0404} & \cellcolor{gray!6}{0.000391} & \cellcolor{gray!6}{0.478} & \cellcolor{gray!6}{0.6340}\\
+\textbf{NDAin2} & 0.0801 & 0.000416 & 0.891 & 0.3750\\
+\cellcolor{gray!6}{\textbf{NDAin3}} & \cellcolor{gray!6}{0.1230} & \cellcolor{gray!6}{0.000392} & \cellcolor{gray!6}{1.440} & \cellcolor{gray!6}{0.1510}\\
+\textbf{NDAin4} & 0.2110 & 0.000417 & 2.340 & 0.0206\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (a) Summary of regression table for total number of cases per capita $\widetilde{R}^2$=0.0233, Pr(>|F|)=0.129\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrr}
+\toprule
+\textbf{ } & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t value} & \textbf{Pr(>|t|)}\\
+\midrule
+\cellcolor{gray!6}{\textbf{NDAin1}} & \cellcolor{gray!6}{0.0330} & \cellcolor{gray!6}{1.11e-05} & \cellcolor{gray!6}{0.442} & \cellcolor{gray!6}{6.59e-01}\\
+\textbf{NDAin2} & 0.2240 & 1.18e-05 & 2.820 & 5.57e-03\\
+\cellcolor{gray!6}{\textbf{NDAin3}} & \cellcolor{gray!6}{0.0907} & \cellcolor{gray!6}{1.11e-05} & \cellcolor{gray!6}{1.210} & \cellcolor{gray!6}{2.28e-01}\\
+\textbf{NDAin4} & 0.5400 & 1.19e-05 & 6.780 & 3.55e-10\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (b) Summary of regression table for total number of deaths per capita $\widetilde{R}^2$=0.239, Pr(>|F|)=3.4e-08\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrr}
+\toprule
+\textbf{ } & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t value} & \textbf{Pr(>|t|)}\\
+\midrule
+\cellcolor{gray!6}{\textbf{NDAin1}} & \cellcolor{gray!6}{0.0395} & \cellcolor{gray!6}{0.00622} & \cellcolor{gray!6}{0.505} & \cellcolor{gray!6}{6.15e-01}\\
+\textbf{NDAin2} & 0.3670 & 0.00662 & 4.410 & 2.16e-05\\
+\cellcolor{gray!6}{\textbf{NDAin3}} & \cellcolor{gray!6}{0.1690} & \cellcolor{gray!6}{0.00624} & \cellcolor{gray!6}{2.160} & \cellcolor{gray!6}{3.30e-02}\\
+\textbf{NDAin4} & 0.3450 & 0.00664 & 4.130 & 6.33e-05\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (c) Summary of regression table for total number of tests per capita $\widetilde{R}^2$=0.163, Pr(>|F|)=1.39e-05
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\end{table}
+
+Table \ref{tab:covidregsndr} demonstrates that only the final two
+models, namely total number of deaths and total number of tests, are
+statistically significant. The initial latent variable (NDAin1) is
+negligible across all models, whereas the final latent variable (NDAin4)
+is significant in every model. The second latent variable (NDAin2) is
+significant in the final two models, while the second latent variable
+(NDAin2) is significant alone in the last model.
+
+The \gls{pcr} approach can only analyze latent variables for either the
+explanatory or the explained variables individually, but the suggested
+\gls{nbsem} method can concurrently group both types of variables for
+optimal fitting. Table \ref{tab:covidregsndrboth} shows the results of
+the linear regression between latent variables of explanatory and
+explained variables.
+
+\begin{table}[H]
+\scriptsize
+\centering
+\caption{\label{tab:covidregsndrboth}Coefficients of NB-SEM-based multiple regression between input and output latent variables}
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrr}
+\toprule
+\textbf{ } & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t value} & \textbf{Pr(>|t|)}\\
+\midrule
+\cellcolor{gray!6}{\textbf{NDAin1}} & \cellcolor{gray!6}{0.0352} & \cellcolor{gray!6}{0.0686} & \cellcolor{gray!6}{0.514} & \cellcolor{gray!6}{6.08e-01}\\
+\textbf{NDAin2} & -0.1390 & 0.0752 & -1.840 & 6.75e-02\\
+\cellcolor{gray!6}{\textbf{NDAin3}} & \cellcolor{gray!6}{-0.4840} & \cellcolor{gray!6}{0.0773} & \cellcolor{gray!6}{-6.260} & \cellcolor{gray!6}{4.86e-09}\\
+\textbf{NDAin4} & 0.2070 & 0.0700 & 2.960 & 3.63e-03\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (a) Summary of regression table for NDAout1 (later reports) $\widetilde{R}^2$=0.372, Pr(>|F|)=1.38e-13\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\begin{minipage}{1.00\linewidth}
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\begin{threeparttable}
+\begin{tabular}{>{}lrrrr}
+\toprule
+\textbf{ } & \textbf{Standardized} & \textbf{Std. Error} & \textbf{t value} & \textbf{Pr(>|t|)}\\
+\midrule
+\cellcolor{gray!6}{\textbf{NDAin1}} & \cellcolor{gray!6}{0.0391} & \cellcolor{gray!6}{0.0739} & \cellcolor{gray!6}{0.529} & \cellcolor{gray!6}{5.98e-01}\\
+\textbf{NDAin2} & -0.1760 & 0.0811 & -2.170 & 3.21e-02\\
+\cellcolor{gray!6}{\textbf{NDAin3}} & \cellcolor{gray!6}{-0.4550} & \cellcolor{gray!6}{0.0834} & \cellcolor{gray!6}{-5.460} & \cellcolor{gray!6}{2.25e-07}\\
+\textbf{NDAin4} & -0.0638 & 0.0755 & -0.845 & 4.00e-01\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \centering (b) Summary of regression table for NDAout2 (early reports) $\widetilde{R}^2$=0.27, Pr(>|F|)=2.4e-09\newline
+\end{tablenotes}
+\end{threeparttable}
+\endgroup{}
+\end{minipage}\\
+\end{table}
+
+Examining latent variables for the explained variables yields a model
+where both explanatory and explained variables are defined by latent
+variables. Figure \ref{fig:ndas} shows the clustered correlation graph
+for input and output variables. The first cluster is represented by red,
+the second by blue, the third by green, and the fourth by purple, while
+variables omitted from the analysis are marked in black.
+
+\begin{figure}[H]
+
+{\centering \subfloat[Input variables\label{fig:ndas-1}]{\includegraphics[width=0.48\linewidth]{ndas-1} }\subfloat[Output variables\label{fig:ndas-2}]{\includegraphics[width=0.48\linewidth]{ndas-2} }
+
+}
+
+\caption{Clustered correlation graphs of input and output variables}\label{fig:ndas}
+\end{figure}
+
+Figure \ref{fig:ndas} indicates four latent variables for explanatory
+and two latent variables for explained variables. Early deaths and early
+case numbers, as well as later tests, are dropped from the model (see
+black nodes in Figure \ref{fig:ndas}(b)). The first group includes the
+number of cases and deaths between 30-60 days. While the second group
+includes the first and early test, case and deaths.
+
+Due to the high number of input variables, a frequency analysis of
+description of variables are employed. Word clouds of the description of
+input variables in Figure \ref{fig:wordcloudcomp} shows which terms
+belongs to which latent variables.
+
+\begin{figure}[H]
+
+{\centering \subfloat[NDAin1=Trade and Development\label{fig:wordcloudcomp-1}]{\includegraphics[width=0.35\linewidth]{wordcloudcomp-1} }\subfloat[NDAin2=Freedom and Democracy\label{fig:wordcloudcomp-2}]{\includegraphics[width=0.35\linewidth]{wordcloudcomp-2} }\newline\subfloat[NDAin3=Research and Education\label{fig:wordcloudcomp-3}]{\includegraphics[width=0.35\linewidth]{wordcloudcomp-3} }\subfloat[NDAin4=Business and Investment\label{fig:wordcloudcomp-4}]{\includegraphics[width=0.35\linewidth]{wordcloudcomp-4} }
+
+}
+
+\caption{Word clouds of features}\label{fig:wordcloudcomp}
+\end{figure}
+
+Figure \ref{fig:wordcloudcomp} demonstrates that the content of the
+latent variables, although in a different order, we obtain similar
+content as \citet{kosztyan2022network}. Therefore, we kept the original
+names of latent variables, published in \citet{kosztyan2022network}.
+
+\section{Discussion}\label{sec:discussion}
+
+Figure \ref{fig:corrgrams}(a) indicates that the variables maight be
+clustered due to their significant correlation. Furthermore, \gls{gnda}
+organizes these variables into two distinct communities (see to Figure
+\ref{fig:corrgrams}(b)). Unlike the \gls{gnda}, in all forms of
+\gls{pca}, \gls{fa}, and \gls{pcr}, the quantity of latent variables
+must be predetermined. In the instance of \gls{gnda}, the quantity of
+\glspl{lv} corresponds to the number of communities inside a similarity
+(which is in this case a square correlation) graph
+\citep{kosztyan2022network}. \citet{kosztyan2024generalized}
+demonstrated in both synthetic and real datasets that the prediction of
+latent variables typically provides accurate estimates of their
+quantity. Therefore, in the case of \gls{pcr} we also applied two
+\glspl{lv}.
+
+Notwithstanding the strong correlation between variables, Figure
+\ref{fig:mtcarsmodels}(a) and Table \ref{tab:coeffsmtcar}(a) indicate
+that due to the low number of observations, there is no significant
+relationship between the explained variable \texttt{mpg} and the
+explanatory variables at the p=0.05 significance level. Nonetheless,
+when the explanatory variables are clustered, both the \gls{pcr} (see
+Figure \ref{fig:mtcarsmodels}(b) and Table \ref{tab:coeffsmtcar}(b)) and
+the suggested NB-SEM (see Figure \ref{fig:mtcarsmodels}(c) and Table
+\ref{tab:coeffsmtcar}(c)) models establish significant relationships
+between the explanatory and the explained variables. Table
+\ref{tab:coeffsmtcar} indicate that the highest adjusted R-square is
+produced by the proposed \gls{nbsem} model, where all latent variables
+are significant. Moreover, the \gls{pcr} technique does not
+unequivocally identify the association between variables and their
+corresponding latent variables. Consequently, it is evident that the
+majority of common indicator variables are associated with all latent
+variables.
+
+Table \ref{tab:metrics} shows that in the case of linear methods,
+\gls{nbsem} provides the lowest error values. Among non-linear
+approaches, the Tuned \gls{rf} technique yields the minimal prediction
+error. In this instance, only the importance of variables can be
+assessed. At the same time, both the \gls{pcr} and the suggested
+\gls{nbsem} model yield a \gls{sem} model in which the variables are
+grouped into latent variables. We can still calculate the significance
+between the latent variables and the explained variables. The proposed
+model retains its linearity, encompassing both its benefits (enhanced
+interpretability) and its drawbacks (inability to accommodate nonlinear
+interactions). Furthermore, the \gls{nbsem} method supplies the
+necessary quantity of latent variables and systematically categorizes
+them. From the factor-loading values, we can see how well the variables
+fit the resulting latent variables (see Figure
+\ref{fig:mtcarsmodels}(b-c)).
+
+Figure \ref{fig:sems}-\ref{fig:nbsems} shows the \gls{sem} models for
+the dataset of Political Democracy. The theory-driven \gls{cbsem} models
+assume that the industrialization GNP per capita (\texttt{x1})
+percentage of the labor force in industry (\texttt{x2}) and in service
+(\texttt{x3}) can be characterized by one latent variable
+\texttt{ind60}. This assumption is also confirmed by the proposed
+\gls{nbsem} model, since in all cases the best fit is obtained when
+these variables are combined into one latent variable (see Figure
+\ref{fig:nbsems}), but \gls{nbsem} provides better adjuster R square
+values (compare Table \ref{tab:regs}(a) to Table \ref{tab:regs}(b) and
+Table \ref{tab:regs}(c) to Table \ref{tab:regs}(d)).
+
+The \gls{cbsem} model posits that democracy indicators, including press
+freedom in 1960 (\texttt{y1}) and 1965 (\texttt{y5}), political
+opposition freedom in 1960 (\texttt{y2}) and 1965 (\texttt{y6}),
+electoral fairness in 1960 (\texttt{y3}) and 1965 (\texttt{y7}), and the
+efficacy of the elected legislature in 1960 (\texttt{y4}) and 1965
+(\texttt{y8}), can be synthesized into latent indicators \texttt{dem60}
+and \texttt{dem65}. Figure \ref{fig:sems}(a) illustrates the immediate
+effect corroborated by Figure \ref{fig:nbsems}(a) utilizing the
+\gls{nbsem} model, whereas Figure \ref{fig:sems}(b) depicts delayed
+effects validated by Figure \ref{fig:nbsems}(b) employing the
+\gls{nbsem} model. The \gls{cbsem} model demonstrates that, despite the
+latent variables derived from responses in the two periods exhibiting a
+strong correlation (\(r=0.98\), see Figure \ref{fig:sems}(c)), the
+lagged effect (dem60\(\rightarrow\)dem65) is more pronounced, evidenced
+by higher beta values and an adjusted \(R^2\) value. The suggested
+\gls{nbsem} model also illustrates this effect, as we observe elevated
+absolute values for both betas and \(R^2\) when analyzing the lagged
+effects (see Table \ref{tab:regs}(b) versus \ref{tab:regs}(d)).
+Permitting variables to possess negative weights can enhance the model
+fit; however, this may also alter the signs of the component weights and
+consequently the signs of the regression beta values. The disparity in
+the signs of the betas in the two \gls{sem} models is attributable to
+the tuned hyperparameters, including the weights of indicators, executed
+for optimal fit. Figure \ref{fig:nbsems} illustrates the alterations in
+the factor loadings, elucidating the sign variations of the beta values.
+
+When all democracy indicators (\texttt{dem}) are incorporated into a
+single model, the high correlation results in the suggested \gls{nbsem}
+model consolidating them into one latent variable. To ascertain the
+correlation between democracy-related responses gathered in 1960 and
+those from 1965, the suggested \gls{nbsem} model (refer to Figure
+\ref{fig:buildsems}(a)) can assist in formulating the final model (see
+Figure \ref{fig:buildsems}(b)).
+
+The two test data sets indicate that the suggested technique offers
+superior fitting compared to conventional linear models. It can also be
+utilized to investigate latent structures, which may assist in
+evaluating theoretical models. A further benefit of the suggested method
+is its use to a database in which the quantity of variables
+significantly surpasses the number of observations (\gls{hdlss}). In
+this instance, numerous challanges arise. On one hand, the numerous
+interrelated variables must be categorized. Conversely, the results must
+be presented in an interpretable manner. Such a problem is pointed out
+by the examination of correlations based on the examination of the
+\texttt{GOVDB2020} and \texttt{COVID19\_2020} databases.
+
+Although, to our knowledge, no structural equation model has yet been
+created for these databases, latent variables can be calculated using
+the \gls{pcr} method, which can be fitted to the case, death and test
+numbers per capita (see Table \ref{tab:covidregspcr}). However, the
+results in Table \ref{tab:covidregspcr} show that there is no
+relationship between the latent variables and the explained variables.
+However, the \gls{nbsem} model we propose shows that a significant
+relationship can be demonstrated between the two and three latent
+variables and the explained variables in terms of both total deaths and
+total testing per capitas (see Table \ref{tab:covidregsndr}). We
+establish a significantly stronger relationship by further investigating
+latent factors for the explained variables. This is due to \gls{nbsem}
+practice of not categorizing cases, deaths, or tests according to their
+occurrence time, but rather by the time they were reported. This finding
+indicates that other factors affect both the first and subsequent phases
+of the virus's transmission. The proposed \gls{nbsem} model identifies
+four latent variables. To facilitate interpretation, we performed a
+frequency analysis on the descriptions of the explanatory variables
+linked to the latent variables and drew a word cloud of this (see Figure
+\ref{fig:wordcloudcomp}). Similarly, we obtained four latent variables
+with very overlapping content, as \citet{kosztyan2022network}.
+Nonetheless, it is important to remember that in this study, the groups
+were structured to optimally align with explained variables or the
+latent variables of the explained variables. Our results showed that the
+first latent variable (NDAin1= Trade and Development) is not related to
+any of the explained variables, such as total number of
+tests/cases/deaths per capita (see Table \ref{tab:covidregsndr}), and
+early and later reports (see Table \ref{tab:covidregsndrboth}).
+
+The results in Table \ref{tab:covidregsndr} show that countries with
+political systems that favor civil liberties had higher testing rates
+(see Table \ref{tab:covidregsndr}(c)). and higher reported deaths (see
+Table \ref{tab:covidregsndr}(b)). It is in line with the former studies,
+see e.g.~in \citet{chen2020whether}. Nevertheless, the correlation
+between this latent variable and early reporting is adverse (see Table
+\ref{tab:covidregsndrboth}(b)). It is important to remember that the
+initial observations were documented in China. However, this variable is
+no longer significant for later reporting (see Table
+\ref{tab:covidregsndrboth}(a)).
+
+The COVID pandemic has caused the most severe destruction in developed
+nations and big countries with substantial research and business
+capacities, such as the United States, India, Germany, and Italy. Thus,
+the positive connection between these two latent variables
+(NDAin3=Research and Development, NDAin4=Business and Investment) and
+the documented fatalities (refer to Table \ref{tab:covidregsndr}(b)) and
+tests (refer to Table \ref{tab:covidregsndr}(c)) is expected. These
+countries had increased testing rates due to their heightened death
+rates. The virus began in China and subsequently spread to Thailand,
+Japan, and South Korea. It subsequently spread to Vietnam and, in
+February 2020, to Iran and Italy. The economies of these nations differ,
+suggesting that the ultimate latent variable, which characterizes
+business and investments (NDAin4), is insignificant for the initial
+observations (refer to Table \ref{tab:covidregsndrboth}(b)), yet the
+correlation is significant for subsequent reports (refer to Table
+\ref{tab:covidregsndrboth}(a)). Interventions, restrictions, and
+subsequent vaccines emerged in nations with greater research and
+development capabilities, which subsequently managed to mitigate the
+epidemic's spread. The initial vaccines originated from the United
+States, Sweden, India, China, and the Russian Federation. These
+countries contribute substantial budgets for research and development,
+extending beyond medical disciplines. This also explains the inverse
+correlation between the latent variable (NDAin3 = Research and
+Education) and reporting. The results are consistent with the literature
+\citep{wong2020spreading, castorina2020data}. However, here we were
+looking for the relationship between not a few, but we sought to examine
+the link among over thousand variables, enabling the applied model to
+automatically cluster the variables, exclude the unnecessary ones, and
+construct the structural model to get the optimal fit.
+
+\section{Summary and conclusion}\label{sec:summary}
+
+A \gls{nbsem} model capable of concurrently addressing \gls{sml} tasks
+by clustering variables and eliminating unnecessary ones to achieve
+optimal fit (refer to Aim \nameref{a1} and Contribution \nameref{c1}).
+Conversely, it can provide interpretable structural equation models that
+allow us to evaluate a current theoretical relations (see to Aim
+\nameref{a2} and Contribution \nameref{c2}). We tested our method on
+several previously published data sets and compared it with existing
+methods. When the correlation among explanatory variables is
+significant, it is advisable to employ approaches that cluster the
+variables, such as \gls{pcr} or the proposed \gls{nbsem}. Among the
+linear methods, the proposed approach yielded the minimal prediction
+error, although nonlinear methods, when calibrated, can produce more
+precise prediction results. In the future, this method may be integrated
+with other nonlinear, non-statistical approaches, such as with \gls{rf},
+\gls{xgboost} and \gls{svr}; however, this would forfeit another benefit
+of the proposed method, which ultimately offers researchers a linear
+structural equation model for comparison with prior theoretical model
+and test the conclusions of prior theories.
+
+The method seeks to integrate two research approaches, such as
+data-driven and theory-driven approaches. Researchers employing
+data-driven, regression-based \gls{sml} techniques contend that strongly
+correlated variables ought to be amalgamated into latent variables. The
+proposed \gls{nbsem} will optimize the number of latent and omitted
+variables for optimal fit. Consequently, they do not require
+pre-setting, unlike other dimensionality reduction techniques. An
+equally crucial reason supporting the use of this strategy is its
+applicability even when the quantity of variables substantially
+surpasses the number of observations.
+
+The proposed \gls{nbsem} model can also benefit test theory-driven
+researches where there are an established theoretical structural
+equation model. This method necessitates simply the identification of
+the explanatory and dependent variables. It subsequently identifies and
+graphs the model that exhibits the optimal fit between the explanatory
+and response variables. The preliminary and optimal models can be
+evaluated not only based on their fits but also on their conclusions.
+
+\section{Limitations and future works}\label{sec:limitation}
+
+The proposed \gls{nbsem} method is heuristic, necessitating several
+iterations to identify relationships. While network-based model
+reduction can accommodate nonlinear interactions among variables, our
+suggested method use linear regression to identify links between
+explanatory and response variables to preserve interpretability.
+Therefore, the proposed method can be used primarily for examining
+linear relationships between explained and explanatory variables. We
+have used linear models as they enable the identification of structural
+equation models between the explanatory and response variables.
+Nonetheless, if predictability supersedes explainability, the regression
+model employed in the method may be substituted by nonlinear models,
+such as gradient boosting techniques or random forests. Furthermore, the
+suggested model can be extended into a classification task. The grouping
+of the explanatory variables will be executed by \gls{gnda}, utilizing a
+suitable \gls{sml} technique. The precision of the clustering can be
+enhanced by adjusting the hyperparameters of \gls{gnda}.
+
+A further development is the identification of intricate structural
+equation models, wherein we examine not only the direct relations
+between latent variables that define explanatory and explained
+variables, but also the potential for arbitrary direct and indirect
+linkages among latent variables. The advancements are facilitated by the
+application of the \gls{gnda} approach, which yields a sufficient number
+of latent variables, enabling optimal alignment between the explanatory
+and explained variables. This advancement can also facilitate the
+evaluation of theory-driven research. The theoretical model can be
+compared with the optimal fitting model. Thus, the theory may also be
+refined.
+
+\section*{Funding}\label{funding}
+\addcontentsline{toc}{section}{Funding}
+
+This research is supported by the Research Centre at the Faculty of
+Business and Economics (PE-GTK-GSKK A095000000-10) of the University of
+Pannonia (Veszpr\textquotesingle\{e\}m, Hungary). Zsolt T. Kosztyán's
+research contribution supported by Project no. K 142395 was implemented
+with the support provided by the Ministry of Culture and Innovation of
+Hungary from the National Research, Development and Innovation Fund,
+financed under the K\_22 OTKA, funding scheme.
+
+\bibliography{NDR}
+
+\clearpage
+\appendix
+
+\section{Glossary}\label{glossary}
+
+\printglossaries
+
+\section{Choosing the number of components with cross-validation with
+PLSR and
+PCR}\label{choosing-the-number-of-components-with-cross-validation-with-plsr-and-pcr}
+
+Considering the train dataset of \texttt{mtcars} \gls{plsr} and
+\gls{pcr} can suggest various number of latent components between the
+interval 1-4 (see Figure \ref{fig:appendixcv}). While, \gls{gnda}
+suggest two components (see Figure \ref{fig:corrgrams}).
+
+\begin{figure}[H]
+
+{\centering \subfloat[One-sigma heuristic for PLSR\label{fig:appendixcv-1}]{\includegraphics[width=0.74\linewidth]{appendixcv-1} }\subfloat[Randomization heuristic for PLSR\label{fig:appendixcv-2}]{\includegraphics[width=0.74\linewidth]{appendixcv-2} }
+
+}
+
+\caption{Two strategies suggesting optimal model dimensions by PLSR (Note: data is the train set of mtcars, MSEP is the MSE of prediction, CV is the cross validation value)}\label{fig:appendixcv}
+\end{figure}
+
+\begin{figure}[H]
+
+{\centering \subfloat[CV for PLSR\label{fig:appendixcv2-1}]{\includegraphics[width=0.74\linewidth]{appendixcv2-1} }\subfloat[CV for PCR\label{fig:appendixcv2-2}]{\includegraphics[width=0.74\linewidth]{appendixcv2-2} }
+
+}
+
+\caption{Comparision of the crossvalidation between PCR and PLSR (Note: data is the train set of mtcars, MSEP is the MSE of prediction, CV is the cross validation value)}\label{fig:appendixcv2}
+\end{figure}
+
+
+\end{document}
