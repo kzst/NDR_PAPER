@@ -1,0 +1,3 @@
+## Source for reproducible materials 
+
+## Zsolt T. Kosztyán (2026). Network-Based Structural Equation Models for Supervised Machine Learning Problems. Knowledge-Based Systems. doi: …
